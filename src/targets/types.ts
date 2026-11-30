@@ -154,8 +154,6 @@ export interface SiteTargetPreviewProps<Config extends JsonValue> {
     onAuthorChange(author: string): void;
     /** Renames the part on screen (AO3 shows the title above the chapter). */
     onPartTitleChange(title: string): void;
-    /** Words in the whole work as last rendered, for mockups that show a word count. */
-    workWords: number;
     markdown: string;
     /**
      * The finished artifacts for the part on screen plus the work-wide ones, keyed by

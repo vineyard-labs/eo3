@@ -291,8 +291,8 @@ Each entry: the files that implement it (most important first), its tests, and w
 -   Copy buttons (`copy-to-clipboard-button.tsx`) report a copy, and start the posting
     reminders, only once the browser confirms it; a refused copy shows the text to copy by
     hand. Tests: `test/ui/copy-button.test.ts`.
--   The mockup's word and chapter counts are the work's (`workWords`, `part.count`); its
-    tags, dates and reader numbers are examples, and a note in the mockup says so.
+-   The mockup has no work details box (tags, dates, stats): those could only be made-up
+    examples.
 -   The chapter title is edited in place too (`onPartTitleChange`), like the title and byline.
 -   The work title and byline are edited in place in the AO3 mockup (`PrefaceField` in
     `preview-chrome.tsx`, via `onWorkTitleChange` / `onAuthorChange` in

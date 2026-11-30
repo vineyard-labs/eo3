@@ -4976,18 +4976,6 @@ IN REVIEW: this block is very old (2008), a bit wonky and has an unexpected effe
     margin: 0;
     padding: 0;
 
-    /* Says which parts of the mockup are made up (see preview-chrome.tsx). */
-    .preview-sample-note {
-        margin: 0.6em auto 0;
-        max-width: 44em;
-        padding: 0 1em;
-        font-size: 0.9em;
-        font-style: italic;
-        line-height: 1.4;
-        text-align: center;
-        opacity: 0.85;
-    }
-
     /* Titles and byline edited in place: the hidden copy sizes the field to its text. */
     .eo3-preface-field {
         display: inline-grid;

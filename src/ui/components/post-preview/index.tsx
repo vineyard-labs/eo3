@@ -10,7 +10,6 @@ import { createPortal } from 'react-dom';
 import { DirPopover } from '../../../uikit/dir-popover';
 import { JsonValue, PostedSnapshot, WorkOutput } from '../../../document';
 import { fnv1a36 } from '../../../util/hash';
-import { countWords } from '../../../util/word-count';
 import {
     ErrorMessage,
     LiveRenderFn,
@@ -248,10 +247,6 @@ export function PostPreview({
     const skinBaseline = work.skinBaselines[plugin.id] ?? null;
     const markdown = part.content;
     const cssInput = [work.workCss, part.css].filter(Boolean).join('\n');
-    const workWords = useMemo(
-        () => work.parts.reduce((words, p) => words + countWords(p.content), 0),
-        [work]
-    );
 
     // Memoized: the fallback can be a full DOM pipeline (AO3) and shouldn't rerun on unrelated renders.
     const fallbackResult = useMemo(() => {
@@ -450,7 +445,6 @@ export function PostPreview({
         onWorkTitleChange,
         onAuthorChange,
         onPartTitleChange: (title) => onPartTitleChange(part.id, title),
-        workWords,
         markdown,
         exportOutput,
         part: {
