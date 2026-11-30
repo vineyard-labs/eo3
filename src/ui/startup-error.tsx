@@ -5,7 +5,7 @@ import { downloadFile } from '../util/download';
 import { showAlert, showConfirm } from './dialogs';
 
 /**
- * eo3 couldn't start. The works are usually still in the browser, so the way out is ordered by
+ * fanf.ink couldn't start. The works are usually still in the browser, so the way out is ordered by
  * how much it risks: reload, save a backup, and only then delete everything.
  */
 export function StartupError({ error, storage }: { error: unknown; storage: IStorage }) {
@@ -32,7 +32,7 @@ export function StartupError({ error, storage }: { error: unknown; storage: ISto
             });
         } catch (reason) {
             setBackup({
-                text: `A backup couldn’t be made, so deleting eo3’s data would lose your works. (${String(
+                text: `A backup couldn’t be made, so deleting fanf.ink’s data would lose your works. (${String(
                     reason
                 )})`,
                 failed: true,
@@ -44,14 +44,16 @@ export function StartupError({ error, storage }: { error: unknown; storage: ISto
 
     const reset = async () => {
         const yes = await showConfirm(
-            'Delete all of eo3’s data in this browser, including every saved work? This can’t be undone.',
+            'Delete all of fanf.ink’s data in this browser, including every saved work? This can’t be undone.',
             { confirmLabel: 'Delete everything', danger: true }
         );
         if (!yes) return;
         storage.close();
         const req = window.indexedDB.deleteDatabase('eo3_data');
         req.addEventListener('blocked', () => {
-            showAlert('Waiting for another eo3 tab to stop using the data. Close it to continue.');
+            showAlert(
+                'Waiting for another fanf.ink tab to stop using the data. Close it to continue.'
+            );
         });
         req.addEventListener('error', () => {
             showAlert(String(req.error), { title: 'Couldn’t delete the data' });
@@ -64,22 +66,22 @@ export function StartupError({ error, storage }: { error: unknown; storage: ISto
     return (
         <div role="application" className="application-frame is-error">
             <div className="i-error">
-                <h1>eo3 couldn’t start</h1>
+                <h1>fanf.ink couldn’t start</h1>
                 <p>
                     Something went wrong while opening your works. They are most likely still saved
                     in this browser.
                 </p>
                 <ol className="i-steps">
                     <li>
-                        <strong>Reload the page.</strong> This often fixes it, especially if eo3 is
-                        open in another tab.
+                        <strong>Reload the page.</strong> This often fixes it, especially if
+                        fanf.ink is open in another tab.
                         <div>
                             <button onClick={() => window.location.reload()}>Reload</button>
                         </div>
                     </li>
                     <li>
-                        <strong>Download a backup</strong> of everything eo3 can still read. You can
-                        import it again later from the sidebar’s Backups section.
+                        <strong>Download a backup</strong> of everything fanf.ink can still read.
+                        You can import it again later from the sidebar’s Backups section.
                         <div>
                             <button disabled={busy} onClick={() => void downloadBackup()}>
                                 Download backup
@@ -96,10 +98,10 @@ export function StartupError({ error, storage }: { error: unknown; storage: ISto
                     </li>
                     <li>
                         <strong>Last resort: start over.</strong> This deletes every work, version
-                        and setting eo3 keeps in this browser.
+                        and setting fanf.ink keeps in this browser.
                         <div>
                             <button className="is-danger" onClick={() => void reset()}>
-                                Delete all eo3 data…
+                                Delete all fanf.ink data…
                             </button>
                         </div>
                     </li>

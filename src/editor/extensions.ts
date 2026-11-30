@@ -16,7 +16,7 @@ export interface Eo3ExtensionOptions {
 }
 
 /**
- * Framework-agnostic TipTap / ProseMirror extension set tailored for eo3 & AO3 HTML.
+ * Framework-agnostic TipTap / ProseMirror extension set tailored for fanf.ink & AO3 HTML.
  * Keeps markup clean (no bogus `target="_blank"` or `rel` noise AO3 strips/rewrites) and preserves
  * `class`, `dir`, `<ruby>`, `<details>`, styled `<div>` blocks, `<span class="...">`, inline templates (hover
  * translations), and `<!-- eo3:split -->` markers.

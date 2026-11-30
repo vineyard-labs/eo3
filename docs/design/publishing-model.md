@@ -1,4 +1,4 @@
-# eo3 publishing model: works, parts and targets
+# fanf.ink publishing model: works, parts and targets
 
 Design reference, 2026-09-26. This is the repo copy of the design doc (the living version is
 [on claude.ai](https://claude.ai/code/artifact/9963cb7e-25bd-4c94-ac4c-8eff7d3f6768)); decisions
@@ -7,7 +7,7 @@ are at the end. What has actually been built, and where it deviates from this de
 
 ## Summary
 
-eo3 should model a project as a **work** made of ordered **parts**, rendered by a **content graph** and delivered to one or more **targets**. Today it has one graph, one output and targets that each hard-code their delivery, which can't express chapters, stable Work Skins across chapters, importing posted works, or sites beyond AO3 and cohost.
+fanf.ink should model a project as a **work** made of ordered **parts**, rendered by a **content graph** and delivered to one or more **targets**. Today it has one graph, one output and targets that each hard-code their delivery, which can't express chapters, stable Work Skins across chapters, importing posted works, or sites beyond AO3 and cohost.
 
 The proposal splits responsibilities into three layers:
 
@@ -33,13 +33,13 @@ The primary audience is young, not especially technical fic writers; experienced
 
 **Non-goals**
 
--   Posting to sites automatically. eo3 prepares output; the user pastes it.
+-   Posting to sites automatically. fanf.ink prepares output; the user pastes it.
 -   Replacing the module graph or changing how it evaluates.
 -   Exact sanitizer ports for every site. Only high-value sites get verified ports; the rest use declarative profiles.
 
 ## Background
 
-eo3 today produces exactly one piece of content per project, and each target decides on its own how to package it.
+fanf.ink today produces exactly one piece of content per project, and each target decides on its own how to package it.
 
 **The app now**
 
@@ -134,7 +134,7 @@ Parts are identified by stable IDs, not positions, so reordering or inserting a 
 Import seeds the skin record from what is already posted, so an unchanged import round-trips byte for byte and nothing gets renamed.
 
 1. **Paste the current stylesheet** (for AO3, the Work Skin from its edit page).
-    - Rules that eo3 generated (`eo3-*`) hash to the same names and enter the skin record as posted.
+    - Rules that fanf.ink generated (`eo3-*`) hash to the same names and enter the skin record as posted.
     - Everything else becomes a locked "imported styles" module: kept verbatim and in order, never pruned automatically, editable by experienced users.
 2. **Paste existing parts (optional).** AO3's stored chapter HTML is already sanitized, so it becomes a plain HTML source module for that part. Its class references also enter the skin record.
 3. **Parts not imported stay protected.** Their classes are unknown, so imported rules are retained until the user prunes explicitly.

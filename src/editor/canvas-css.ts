@@ -5,7 +5,7 @@ const ROOT_SELECTOR_RE = /^(?:html|body|:root)(?=$|[\s>+~.:[#])/i;
 
 /**
  * Rewrites authored Work Skin / chapter CSS so every rule applies strictly inside `scopeSelector`
- * (the TipTap `.ProseMirror` canvas wrapper) and can never leak into the surrounding eo3 UI.
+ * (the TipTap `.ProseMirror` canvas wrapper) and can never leak into the surrounding fanf.ink UI.
  *
  * - `#workskin .foo` becomes `${scopeSelector} .foo`; bare `#workskin` becomes `${scopeSelector}`.
  * - Unscoped `.foo` or `blockquote` becomes `${scopeSelector} .foo` / `${scopeSelector} blockquote`.

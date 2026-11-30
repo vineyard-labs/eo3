@@ -54,7 +54,7 @@ describe('startup error screen', () => {
         render(storage);
 
         const labels = [...container.querySelectorAll('button')].map((node) => node.textContent);
-        expect(labels).toEqual(['Reload', 'Download backup', 'Delete all eo3 data…']);
+        expect(labels).toEqual(['Reload', 'Download backup', 'Delete all fanf.ink data…']);
         // the raw error is there for a bug report, but not the first thing a writer reads
         expect(container.querySelector('details pre')?.textContent).toContain('VersionError');
 
@@ -84,7 +84,7 @@ describe('startup error screen', () => {
         const close = vi.spyOn(storage, 'close');
         render(storage);
 
-        await click('Delete all eo3 data…');
+        await click('Delete all fanf.ink data…');
         expect(showConfirm).toHaveBeenCalledTimes(1);
         expect(close).not.toHaveBeenCalled();
     });

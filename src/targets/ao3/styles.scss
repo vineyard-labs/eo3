@@ -5,7 +5,7 @@
 // eo3's accent replaces AO3's red (#900) in the preview chrome: the header, footer and eo3's own
 // controls. Rules that can reach the work itself (links, headings) keep AO3's colors so the
 // preview stays faithful.
-$eo3-accent: #7960df;
+$eo3-accent: #6f5cbc;
 
 @mixin ao3-content {
     /* == CORE: basic functional layout

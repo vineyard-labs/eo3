@@ -16,7 +16,7 @@ const KNOWN_DIVERGENCES: { html: Record<string, string>; css: Record<string, str
     html: {},
     css: {
         'font-face':
-            'eo3 drops @font-face; AO3 emits a broken selector-less block (and refuses the skin either way).',
+            'fanf.ink drops @font-face; AO3 emits a broken selector-less block (and refuses the skin either way).',
     },
 };
 
@@ -37,7 +37,7 @@ const RUBY_ERROR_KEY: Record<CssDiagnostic['kind'], string | null> = {
     'work-skin-position-fixed': 'work_skin_banned_value_for_property',
 };
 
-/** eo3 lifts inline `style` into `eo3-*` classes where AO3 just drops it; undo that to compare. */
+/** fanf.ink lifts inline `style` into `eo3-*` classes where AO3 just drops it; undo that to compare. */
 function withoutLiftedClasses(html: string): string {
     return html.replace(/ class="([^"]*)"/g, (_, value: string) => {
         const kept = value.split(' ').filter((c) => !/^eo3-[0-9a-z]+$/.test(c));

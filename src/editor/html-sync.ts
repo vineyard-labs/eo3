@@ -24,7 +24,7 @@ export function isEmptyEditorHtml(html: string): boolean {
 }
 
 /**
- * Converts TipTap's serialized HTML back into eo3 module HTML, restoring `<!-- eo3:split -->`
+ * Converts TipTap's serialized HTML back into fanf.ink module HTML, restoring `<!-- eo3:split -->`
  * markers and keeping empty documents as `''`.
  */
 export function editorContentToHtml(html: string): string {

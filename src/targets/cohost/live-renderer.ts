@@ -62,7 +62,7 @@ const extraModules = {
                 // iframely embed
                 return {
                     data: {
-                        error: 'eo3 doesn’t support embeds, sorry!',
+                        error: 'fanf.ink doesn’t support embeds, sorry!',
                     },
                     status: null,
                 };

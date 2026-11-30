@@ -278,7 +278,7 @@ describe('InlineChapterEditor inline CSS template editing', () => {
         const doc = new Document();
         await doc.ensureSharedStyles();
 
-        const letterFile = EXAMPLE_GROUPS.find((g) => g.title === 'AO3 · Personal letter')!;
+        const letterFile = EXAMPLE_GROUPS.find((g) => g.title === 'Personal letter')!;
         const inst = await instantiateGroupFile(letterFile);
         const lin = doc.linear;
         if ('layout' in lin) {
@@ -293,7 +293,7 @@ describe('InlineChapterEditor inline CSS template editing', () => {
             );
         }
 
-        // Render the real AO3 · Personal letter HTML using the repo's workskin renderer
+        // Render the real Personal letter HTML using the repo's workskin renderer
         const letterToml = parse(fs.readFileSync('assets/examples/ao3-letter.toml', 'utf8'), {
             joiner: '\n',
             bigint: false,
@@ -410,8 +410,8 @@ describe('InlineChapterEditor inline CSS template editing', () => {
         const doc = new Document();
         await doc.ensureSharedStyles();
 
-        const caseFile = EXAMPLE_GROUPS.find((g) => g.title === 'AO3 · Case file')!;
-        const extrasFile = EXAMPLE_GROUPS.find((g) => g.title === 'AO3 · Collapsible extras')!;
+        const caseFile = EXAMPLE_GROUPS.find((g) => g.title === 'Case file')!;
+        const extrasFile = EXAMPLE_GROUPS.find((g) => g.title === 'Collapsible extras')!;
         const caseInst = await instantiateGroupFile(caseFile);
         const extrasInst = await instantiateGroupFile(extrasFile);
 
@@ -640,7 +640,7 @@ describe('InlineChapterEditor inline CSS template editing', () => {
         const doc = new Document();
         await doc.ensureSharedStyles();
 
-        const letterFile = EXAMPLE_GROUPS.find((g) => g.title === 'AO3 · Personal letter')!;
+        const letterFile = EXAMPLE_GROUPS.find((g) => g.title === 'Personal letter')!;
         const inst = await instantiateGroupFile(letterFile);
         const lin = doc.linear;
         if ('layout' in lin) {

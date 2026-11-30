@@ -14,7 +14,7 @@ vi.mock('../../src/plugins', () => ({
         },
         'source.shared-styles': {
             title: 'All chapters',
-            description: 'Managed by eo3.',
+            description: 'Managed by fanf.ink.',
             managed: true,
             load: vi.fn(),
         },

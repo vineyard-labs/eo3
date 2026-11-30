@@ -46,7 +46,7 @@ export function isTransformModule(mod: AnyModule): boolean {
     return mod.plugin.id.startsWith('transform.');
 }
 
-/** Modules eo3 creates and wires itself; the simple editor pins them instead of listing them. */
+/** Modules fanf.ink creates and wires itself; the simple editor pins them instead of listing them. */
 export function managedModuleIds(state: LinearState): Set<ModuleId> {
     const ids = new Set<ModuleId>();
     if (state.sharedStylesModuleId) ids.add(state.sharedStylesModuleId);
@@ -90,7 +90,7 @@ export function linearLayout(state: LinearState): LinearResult {
         for (const id of group.moduleIds) {
             if (managed.has(id)) {
                 return {
-                    reason: `“${group.title}” holds styles eo3 manages itself.`,
+                    reason: `“${group.title}” holds styles fanf.ink manages itself.`,
                     moduleId: id,
                 };
             }

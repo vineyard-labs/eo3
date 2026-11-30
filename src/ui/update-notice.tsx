@@ -32,7 +32,7 @@ function acknowledge() {
 }
 
 /**
- * A toast shown after eo3 updates (and on a first visit) until dismissed. "See changes" lists
+ * A toast shown after fanf.ink updates (and on a first visit) until dismissed. "See changes" lists
  * the commits since the version this browser last acknowledged, fetched from GitHub.
  */
 export function UpdateNotice() {
@@ -48,7 +48,7 @@ export function UpdateNotice() {
     return (
         <>
             <div className="update-toast" role="status">
-                <span>eo3 has been updated.</span>
+                <span>fanf.ink has been updated.</span>
                 <button onClick={() => setShowingChanges(true)}>See changes</button>
                 <button className="i-dismiss" aria-label="Dismiss" onClick={dismiss}>
                     ×
@@ -74,7 +74,7 @@ function ChangesDialog({ from, onClose }: { from: string; onClose: () => void })
 
     useEffect(() => {
         dialog.current?.showModal();
-        if (!REPO) return setError('eo3 doesn’t know where its source lives.');
+        if (!REPO) return setError('fanf.ink doesn’t know where its source lives.');
         fetchChangelog(REPO, from, gitCommitHash).then(setLog, (e) => setError(e.message));
     }, [from]);
 

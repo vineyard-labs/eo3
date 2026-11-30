@@ -10,7 +10,7 @@ export type ModuleDef = {
     /** Where the picker lists it; unset means "advanced". */
     category?: ModuleCategory;
     load: () => Promise<ModulePlugin<any>>;
-    /** Created by eo3 itself, so not offered in the "add node" picker. */
+    /** Created by fanf.ink itself, so not offered in the "add node" picker. */
     managed?: boolean;
 };
 

@@ -34,7 +34,8 @@ export function SaveStatus({
     let [label, description] = STATUS_LABELS[state.status];
     if (state.status === 'saved' && memoryOnly) {
         label = 'Saved in memory';
-        description = 'Browser storage is unavailable, so this work disappears when you close eo3.';
+        description =
+            'Browser storage is unavailable, so this work disappears when you close fanf.ink.';
     }
     const problem = state.status === 'error' || !!state.recoveryError;
     return (
@@ -279,8 +280,8 @@ export function VersionHistory({
                 </button>
             </header>
             <p className="i-intro">
-                eo3 saves your work in this browser as you type. Version history also keeps earlier
-                versions, so you can go back if something goes wrong.
+                fanf.ink saves your work in this browser as you type. Version history also keeps
+                earlier versions, so you can go back if something goes wrong.
             </p>
             {memoryOnly && (
                 <p className="i-warning">

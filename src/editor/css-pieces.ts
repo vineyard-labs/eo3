@@ -13,7 +13,7 @@ export interface CssPiece {
     extraClasses?: readonly string[];
     /** Short preview text shown in the Style picker swatch. */
     previewSample: string;
-    /** AO3-safe Work Skin CSS (no `#workskin` prefix needed; eo3 scopes it on export & canvas). */
+    /** AO3-safe Work Skin CSS (no `#workskin` prefix needed; fanf.ink scopes it on export & canvas). */
     css: string;
     /**
      * HTML for `template` pieces, or for an inline piece inserted as one unit (like Translate on

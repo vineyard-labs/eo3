@@ -41,9 +41,9 @@ export function parseGroupFile(text: string): GroupFile {
     } catch {
         throw new Error('This isn’t a group file: it couldn’t be read as JSON.');
     }
-    if (data?.eo3 !== 'group') throw new Error('This isn’t an eo3 group file.');
+    if (data?.eo3 !== 'group') throw new Error('This isn’t a fanf.ink group file.');
     if (data.version !== 1) {
-        throw new Error('This group file was made by a newer version of eo3.');
+        throw new Error('This group file was made by a newer version of fanf.ink.');
     }
     if (!Array.isArray(data.modules) || !data.modules.length) {
         throw new Error('This group file has no modules in it.');

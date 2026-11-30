@@ -1,5 +1,5 @@
 version = 1
-title = "Welcome to eo3"
+title = "Welcome to fanf.ink"
 sharedStyles = 1
 
 [[modules]]
@@ -28,7 +28,7 @@ data.contents = '''
 </ul>
 
 <div class="fx-callout">
-  <p><strong>Ready to post?</strong> Use <strong>Copy HTML</strong> and <strong>Copy Workskin CSS</strong> in the preview header whenever you’re ready — eo3 automatically sanitizes HTML and scopes CSS for AO3’s <code>#workskin</code> rules.</p>
+  <p><strong>Ready to post?</strong> Use <strong>Copy HTML</strong> and <strong>Copy Workskin CSS</strong> in the preview header whenever you’re ready — fanf.ink automatically sanitizes HTML and scopes CSS for AO3’s <code>#workskin</code> rules.</p>
 </div>
 
 <details class="fx-spoiler">

@@ -1,6 +1,6 @@
 # Regenerates expected.json by running cases.json through AO3's real sanitizer code.
 #
-# Downloads the otwarchive files the eo3 port mirrors (at `ref`, default master), installs the
+# Downloads the otwarchive files the fanf.ink port mirrors (at `ref`, default master), installs the
 # gem versions pinned in otwarchive's Gemfile.lock, and runs:
 #   html: HtmlCleaner#sanitize_value(:content, input)   (a chapter body)
 #   css:  WorkSkin#clean_css                            (a Work Skin, prefixed with #workskin)

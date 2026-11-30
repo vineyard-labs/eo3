@@ -87,8 +87,8 @@ export function Preview({
             <div className="i-preview-click-to-render">
                 <p className="i-title">Preview paused</p>
                 <p className="i-description">
-                    eo3 was reloaded twice in a row, so the preview is waiting in case it was the
-                    cause. Your work is unchanged.
+                    fanf.ink was reloaded twice in a row, so the preview is waiting in case it was
+                    the cause. Your work is unchanged.
                 </p>
                 <button onClick={clickToRender}>Show preview</button>
             </div>

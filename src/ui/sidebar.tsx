@@ -32,9 +32,9 @@ export function ApplicationSidebar({
 }) {
     return (
         <div className="application-sidebar">
-            <div className="i-header" role="group" aria-label="eo3 title">
+            <div className="i-header" role="group" aria-label="fanf.ink title">
                 <div className="i-title-line">
-                    <h1 className="i-title">eo3</h1>
+                    <h1 className="i-title">fanf.ink</h1>
                     <div className="i-version">rev. {gitCommitHash}</div>
                     <a
                         className="i-source"

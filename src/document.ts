@@ -88,7 +88,7 @@ export interface DocumentState {
     skinRecords: Record<string, Record<string, string>>;
     /** Managed CSS module for a pasted AO3 Work Skin, kept wired to newly added parts. */
     importedSkinModuleId: ModuleId | null;
-    /** Per target id: imported generated classes kept for chapters not yet brought into eo3. */
+    /** Per target id: imported generated classes kept for chapters not yet brought into fanf.ink. */
     protectedSkinClasses: Record<string, string[]>;
     /** Per target id: the latest imported or marked-posted stylesheet, for the diff before copying. */
     skinBaselines: Record<string, string>;
@@ -195,7 +195,7 @@ export function isCssModule(mod: AnyModule): boolean {
 
 /**
  * New, unwired modules and their group from a group file; with `at`, laid out from that graph
- * position. Throws when a module type isn't available in this eo3.
+ * position. Throws when a module type isn't available in this fanf.ink.
  */
 export async function instantiateGroupFile(
     file: GroupFile,
@@ -204,7 +204,7 @@ export async function instantiateGroupFile(
     const missing = file.modules.filter((mod) => !moduleDef(mod.plugin));
     if (missing.length) {
         throw new Error(
-            `This group uses a module type this version of eo3 doesn’t have: ${missing
+            `This group uses a module type this version of fanf.ink doesn’t have: ${missing
                 .map((mod) => mod.plugin)
                 .join(', ')}`
         );
@@ -372,7 +372,7 @@ export class Document extends EventTarget {
         return this.state.importedSkinModuleId;
     }
 
-    /** Imported generated classes kept on `targetId` for chapters not brought into eo3. */
+    /** Imported generated classes kept on `targetId` for chapters not brought into fanf.ink. */
     protectedClassesFor(targetId: string): Readonly<string[]> {
         return this.state.protectedSkinClasses[targetId] ?? [];
     }
@@ -669,7 +669,7 @@ export class Document extends EventTarget {
 
     /**
      * Adds a group from a file as new, unwired modules; with `at`, laid out from that graph
-     * position. One undo step. Throws when a module type isn't available in this eo3.
+     * position. One undo step. Throws when a module type isn't available in this fanf.ink.
      */
     async insertGroupFile(file: GroupFile, at?: { x: number; y: number }): Promise<ModuleGroup> {
         const { modules, group } = await instantiateGroupFile(file, at);
@@ -1634,7 +1634,7 @@ export class BlobData extends ByteSliceData {
 
     constructor(contents: Uint8Array<ArrayBufferLike>, type: string) {
         super(contents);
-        // Callers pass fresh ArrayBuffer-backed arrays (base64js / TextEncoder); eo3 never
+        // Callers pass fresh ArrayBuffer-backed arrays (base64js / TextEncoder); fanf.ink never
         // uses SharedArrayBuffer, so this narrowing to the BlobPart-accepted form is safe.
         this.blob = new Blob([contents as Uint8Array<ArrayBuffer>], { type });
         this.objectUrl = URL.createObjectURL(this.blob);

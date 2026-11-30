@@ -74,7 +74,7 @@ export function EditorViewSwitch({ view }: { view: EditorView }) {
     );
 }
 
-/** Asked once, the first time eo3 opens in this browser. */
+/** Asked once, the first time fanf.ink opens in this browser. */
 export function EditorViewWelcome() {
     const dialog = useRef<HTMLDialogElement>(null);
     const [asked, setAsked] = useState(() => storedEditorView() !== null || fallback !== null);

@@ -111,7 +111,7 @@ export function parseBackup(source: string): LibraryBackup {
         !Array.isArray(value.groups) ||
         !Array.isArray(value.profiles)
     ) {
-        throw new Error('This is not a supported eo3 library backup.');
+        throw new Error('This is not a supported fanf.ink library backup.');
     }
     const ids = new Set<string>();
     const works: StoredWork[] = value.works.map((work: any) => {

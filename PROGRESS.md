@@ -21,8 +21,14 @@ dev.vayne.garden/eo3 now points at fanf.ink (that repo).
 
 2026-11-30 — **Less AO3-like branding** (asked for by AO3). The AO3 target's mascot is now the
 eo3 logo (`assets/eo3-logo.svg`), and the logo, favicon, /about, 404 and the AO3 preview's
-header and footer use purple (`#7960df`, deeper `#5b41c2` under white text) instead of AO3's red.
+header and footer use purple (`#6f5cbc`, deeper `#57498e` under white text) instead of AO3's red.
 Rules in the AO3 stylesheet that reach the work itself keep AO3's colors so previews stay true.
+Later the same day: the purple was muted, the app's own accent (`--P-color-accent`, still AO3
+red until then) moved to the deeper purple, and **eo3 was renamed fanf.ink** in everything users
+see. Identifiers that saved data depends on keep the old name on purpose: the `eo3_data`
+database, `eo3:` storage keys, `"eo3": …` file markers, `.eo3styles.json`, generated `eo3-`
+classes and `/* eo3:piece:… */` markers. Example titles no longer start with "AO3 · "; their
+file names (`ao3-*.toml`) stay, since `?example=` links use them.
 
 2026-11-27 — **Styles are all user-makeable.** Audit of the built-in ✦ Styles and the
 bundled workskins for anything users couldn't make themselves.

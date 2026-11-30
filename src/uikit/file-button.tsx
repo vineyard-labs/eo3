@@ -2,7 +2,7 @@ import { ReactNode, useId } from 'react';
 import './controls.css';
 
 /**
- * Choosing a file, as an eo3 button instead of the browser's "Choose file / No file chosen"
+ * Choosing a file, as a fanf.ink button instead of the browser's "Choose file / No file chosen"
  * control. The input stays in the page (visually hidden), so it is still focusable and labelled.
  */
 export function FileButton({

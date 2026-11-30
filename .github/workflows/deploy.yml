@@ -1,4 +1,4 @@
-# Builds eo3 (app + workskin examples + /about gallery) and deploys it to fanf.ink
+# Builds fanf.ink (app + workskin examples + /about gallery) and deploys it to fanf.ink
 # on Cloudflare Workers. Once fanf.ink is verified live, eo3.dev (the old domain) is
 # deployed as the "moved" page in site/legacy, which hands saved works over to fanf.ink.
 #

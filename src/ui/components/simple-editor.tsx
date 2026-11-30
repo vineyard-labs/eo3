@@ -934,9 +934,7 @@ export function AddMenu({
     ].filter((entry) => matches(entry.title, entry.description, entry.keywords));
 
     const libraryEntries = library.filter((entry) => matches(entry.file.title, 'my groups'));
-    const blockEntries = EXAMPLE_GROUPS.filter((file) =>
-        matches(file.title, file.title.replace(/^AO3 · /, ''), 'blocks templates')
-    );
+    const blockEntries = EXAMPLE_GROUPS.filter((file) => matches(file.title, 'blocks templates'));
     const filteredMirrors = mirrorChoices.filter((choice) =>
         matches(choice.title, choice.description, 'mirror chapter')
     );
@@ -1021,7 +1019,7 @@ export function AddMenu({
                                     {blockEntries.map((file) => (
                                         <AddEntry
                                             key={file.title}
-                                            title={file.title.replace(/^AO3 · /, '')}
+                                            title={file.title}
                                             onClick={() => addGroup(file)}
                                         />
                                     ))}

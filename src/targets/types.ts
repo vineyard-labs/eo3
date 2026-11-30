@@ -185,7 +185,7 @@ export interface SiteTargetPreviewProps<Config extends JsonValue> {
 }
 
 /**
- * A render target: a site/platform EO3 can preview output as. Mirrors the shape of
+ * A render target: a site/platform fanf.ink can preview output as. Mirrors the shape of
  * `ModulePlugin<T>` (see document.ts) so new targets can be added the same way new
  * content-pipeline modules are: a self-contained, lazily-loaded module.
  */

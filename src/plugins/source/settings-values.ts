@@ -199,7 +199,7 @@ function settingTypeScript(field: SettingsField, indent: string): string {
 }
 
 /**
- * Checks fields an author generated (as code or JSON) and keeps only what eo3 understands.
+ * Checks fields an author generated (as code or JSON) and keeps only what fanf.ink understands.
  * Throws with the path of the first problem.
  */
 export function parseSettingsFields(value: unknown, path = 'fields'): SettingsField[] {

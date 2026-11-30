@@ -237,7 +237,7 @@ describe('style-library persistence, pack import/export, and backup integration'
         }
     });
 
-    it('includes custom styles in full eo3 backups and stays backward-compatible with v1 backups without styles', async () => {
+    it('includes custom styles in full fanf.ink backups and stays backward-compatible with v1 backups without styles', async () => {
         const storage = new MemoryStorage();
         saveLibraryStyle({
             label: 'Glow',

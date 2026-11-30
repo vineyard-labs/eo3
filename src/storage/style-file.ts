@@ -28,7 +28,7 @@ export interface StylePackStyle {
     extraClasses?: string[];
     /** Short sample text displayed inside the swatch preview (and default template preview). */
     previewSample: string;
-    /** AO3 Work Skin CSS (no `#workskin` prefix needed; eo3 scopes it automatically). */
+    /** AO3 Work Skin CSS (no `#workskin` prefix needed; fanf.ink scopes it automatically). */
     css: string;
     /**
      * HTML for `template` styles, or for an `inline` style inserted as one editable unit. The
@@ -65,7 +65,7 @@ const MAX_HTML_LENGTH = 32 * 1024;
 const MAX_FIELDS = 12;
 const FIELD_KEY_RE = /^[A-Za-z_][\w-]*$/;
 
-/** Checks a style's `fields`, keeping only what eo3 understands. */
+/** Checks a style's `fields`, keeping only what fanf.ink understands. */
 export function normalizeStyleFields(raw: unknown, where: string): StyleField[] | undefined {
     if (raw === undefined) return undefined;
     if (!Array.isArray(raw)) throw new Error(`${where}: fields should be a list.`);
@@ -263,14 +263,14 @@ export function parseStylePackFile(text: string): StylePackFile {
         throw new Error('This isn’t a valid style pack: it couldn’t be read as JSON.');
     }
     if (!data || typeof data !== 'object') {
-        throw new Error('This isn’t an eo3 style pack.');
+        throw new Error('This isn’t a fanf.ink style pack.');
     }
     const obj = data as Record<string, unknown>;
     if (obj.eo3 !== 'styles') {
-        throw new Error('This isn’t an eo3 style pack (expected `"eo3": "styles"`).');
+        throw new Error('This isn’t a fanf.ink style pack (expected `"eo3": "styles"`).');
     }
     if (obj.version !== 1) {
-        throw new Error('This style pack was made by a newer version of eo3.');
+        throw new Error('This style pack was made by a newer version of fanf.ink.');
     }
 
     let rawStyles: unknown[];

@@ -39,7 +39,7 @@ for (const item of catalog) {
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escape(
         item.title
-    )} — EO3 example</title><style>${baseCss}</style><style id="creator-style">${css}</style></head>
+    )} — fanf.ink example</title><style>${baseCss}</style><style id="creator-style">${css}</style></head>
 <body><div id="workskin">${html}</div></body></html>\n`;
     const entries = [
         [item.file, toml],
@@ -55,7 +55,7 @@ for (const item of catalog) {
     }
     fs.writeFileSync(path.join(output, `${item.id}-preview.html`), preview);
 }
-const readme = `# EO3 workskin examples
+const readme = `# fanf.ink workskin examples
 
 ${catalog.length} editable AO3 workskin examples. The sample prose is standard Lorem ipsum,
 with neutral names, labels, and dates. No generated story content or external assets.
@@ -84,7 +84,7 @@ are chapter fragments, not full web pages. Preview your AO3 draft before posting
 Each example uses its own fic-* class prefix and may be combined with the others.
 Names, timestamps, section labels, and footnotes are rendered as real HTML. Test with the
 creator's style hidden and on a narrow screen. Workskins affect a work's contents,
-not AO3's surrounding interface. EO3 does not post your work for you.
+not AO3's surrounding interface. fanf.ink does not post your work for you.
 
 ${catalog
     .map(
@@ -98,7 +98,7 @@ ${catalog
             }.eo3group.json, ${x.id}.html, ${x.id}.css\n`
     )
     .join('\n')}
-Examples are MIT licensed, like EO3. Built on cpsdqs's prechoster.
+Examples are MIT licensed, like fanf.ink. Built on cpsdqs's prechoster.
 Source: https://github.com/vaynealtapascine/eo3
 AO3 guide: https://archiveofourown.org/faq/tutorial-creating-a-work-skin?language_id=en
 `;

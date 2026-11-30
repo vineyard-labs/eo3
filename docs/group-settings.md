@@ -77,7 +77,7 @@ You can also write the data of the Settings node by hand. It is JSON:
 
 -   Give each field a `key` that is different from the other keys.
 -   Do not change a key after writers use your block. Their saved values use the key.
--   eo3 uses the `default` value only when the writer has no saved value.
+-   fanf.ink uses the `default` value only when the writer has no saved value.
 -   An empty text, `0` and `false` are saved values. They replace the default.
 -   If you change a default, the saved values of writers do not change.
 
@@ -93,10 +93,10 @@ You can also write the data of the Settings node by hand. It is JSON:
 `showWhen` shows a field only when another field has a given value. In the example,
 **Signature** shows only when **Include signature** is on.
 
--   eo3 compares the value exactly. It uses the default value if the writer has no saved
+-   fanf.ink compares the value exactly. It uses the default value if the writer has no saved
     value.
--   If the other key does not exist, eo3 hides the field.
--   A hidden field still has its value. eo3 saves it and exports it. Thus your code must
+-   If the other key does not exist, fanf.ink hides the field.
+-   A hidden field still has its value. fanf.ink saves it and exports it. Thus your code must
     also examine the other field. For example, show the signature only if `settings.signed`
     is true.
 -   The form does not run code. `showWhen` is only a comparison.
@@ -104,9 +104,9 @@ You can also write the data of the Settings node by hand. It is JSON:
 ### Numbers
 
 -   `min` and `max` limit the number in the form and in the output.
--   If `min` is more than `max`, eo3 ignores both. If one of them is not a real number, eo3
+-   If `min` is more than `max`, fanf.ink ignores both. If one of them is not a real number, fanf.ink
     ignores that one.
--   `step` sets how much the arrows in the number box add or remove. eo3 does not round the
+-   `step` sets how much the arrows in the number box add or remove. fanf.ink does not round the
     saved value.
 -   Fields that do not have these properties work as before.
 
@@ -143,9 +143,9 @@ With this list, `settings.people` is `[{ name: "Ann", color: "#aa3355" }]`.
 
 -   `itemLabel` is the name on the add button, for example "+ Add person".
 -   `minItems` and `maxItems` set the smallest and the largest number of entries. The form
-    always keeps `minItems` entries. If `minItems` is more than `maxItems`, eo3 ignores both.
+    always keeps `minItems` entries. If `minItems` is more than `maxItems`, fanf.ink ignores both.
 -   `default` gives the entries at the start.
--   Each entry always has each field. If a value is missing, eo3 uses the default of that
+-   Each entry always has each field. If a value is missing, fanf.ink uses the default of that
     field. Thus your code never finds a hole.
 -   `showWhen` in an entry compares fields of the same entry.
 -   If you change the key of an item field in **Options**, the saved values stay on the old
@@ -165,10 +165,10 @@ export default [
 ];
 ```
 
-Click **Apply**. eo3 runs the code in the script sandbox (see the next section). eo3 checks
+Click **Apply**. fanf.ink runs the code in the script sandbox (see the next section). fanf.ink checks
 the result and replaces the fields. The values that writers saved do not change.
 
-eo3 saves the code as `fieldsCode` next to `fields`. The form reads only `fields`. Thus eo3
+fanf.ink saves the code as `fieldsCode` next to `fields`. The form reads only `fields`. Thus fanf.ink
 never runs the code when someone opens a work.
 
 ## Make CSS, HTML or Svelte from settings: the Script node
@@ -179,7 +179,7 @@ one, open the nodes view, click "add node" and look under **Advanced**.
 The default export is the output. It can be text, or a function that returns text. The
 function can be `async`.
 
-Use **Output as** to tell eo3 what the text is: CSS, HTML, a JavaScript module, a Svelte
+Use **Output as** to tell fanf.ink what the text is: CSS, HTML, a JavaScript module, a Svelte
 component, plain text or another MIME type. Other nodes then use it as that type. For
 example, CSS output can style a chapter, and HTML output can be chapter content.
 
@@ -202,24 +202,24 @@ export default function (): string {
 -   A JavaScript or TypeScript input comes in as a module. A text input (CSS, HTML, plain
     text) comes in as a string, as the default export.
 -   Under the editor, **Inputs and how to use them** shows each import and the TypeScript type
-    of its values. eo3 makes these types from the Settings fields.
--   With **Output as: JavaScript module**, the script can return data, not text. eo3 gives it
+    of its values. fanf.ink makes these types from the Settings fields.
+-   With **Output as: JavaScript module**, the script can return data, not text. fanf.ink gives it
     to other nodes as `export default <data>`. A Svelte node or another script can import it.
--   eo3 removes the TypeScript types. It does not check them. The browser has no TypeScript
+-   fanf.ink removes the TypeScript types. It does not check them. The browser has no TypeScript
     checker.
 
 Scripts run in a sandbox. A sandbox is a closed box: a hidden frame with its own origin, and
-a worker in that frame. A script cannot get to eo3, to the page or to your library. eo3 stops
+a worker in that frame. A script cannot get to fanf.ink, to the page or to your library. fanf.ink stops
 a script after 5 seconds.
 
 You can also use TypeScript in two other places:
 
--   In a **Text** node, in the "TypeScript" mode. eo3 gives it to other nodes as JavaScript.
+-   In a **Text** node, in the "TypeScript" mode. fanf.ink gives it to other nodes as JavaScript.
 -   In Svelte components, with `<script lang="ts">`. This works in all Svelte versions.
 
 ## Data types of inputs
 
-Data in eo3 has a MIME type. An input that gets text also gets the type of that text.
+Data in fanf.ink has a MIME type. An input that gets text also gets the type of that text.
 
 -   A **File Data** node in text mode gives a `.css` file as CSS. Thus the file can style
     chapters.

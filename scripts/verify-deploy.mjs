@@ -21,7 +21,7 @@ for (let attempt = 0; attempt < 6; attempt++) {
         });
     } catch (error) {
         console.log(
-            `Live EO3 entry attempt ${attempt + 1}: network error (${
+            `Live fanf.ink entry attempt ${attempt + 1}: network error (${
                 error?.cause?.code || error?.message || error
             })`
         );
@@ -36,11 +36,11 @@ for (let attempt = 0; attempt < 6; attempt++) {
         if (!aboutRes.ok) {
             throw new Error(`Expected ${origin}/about/ to return 200, got HTTP ${aboutRes.status}`);
         }
-        console.log(`Live EO3 entry and /about/ verified at ${origin}/`);
+        console.log(`Live fanf.ink entry and /about/ verified at ${origin}/`);
         process.exit(0);
     }
     console.log(
-        `Live EO3 entry attempt ${attempt + 1}: HTTP ${
+        `Live fanf.ink entry attempt ${attempt + 1}: HTTP ${
             response.status
         }, SHA-1 ${actualHash}, modified ${response.headers.get(
             'last-modified'
@@ -49,5 +49,5 @@ for (let attempt = 0; attempt < 6; attempt++) {
 }
 
 throw new Error(
-    'The uploaded EO3 entry is current, but the public entry page is still stale. Check the Cloudflare cache before treating this deployment as live.'
+    'The uploaded fanf.ink entry is current, but the public entry page is still stale. Check the Cloudflare cache before treating this deployment as live.'
 );

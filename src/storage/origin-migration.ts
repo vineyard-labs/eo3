@@ -3,7 +3,7 @@ import { importBackup, LibraryBackup, parseBackup } from './backup';
 
 const MAX_MIGRATION_BYTES = 100 * 1024 * 1024;
 
-/** Where eo3 used to live, keyed by the `?migrate=` value each old site's "moved" page sends. */
+/** Where fanf.ink used to live, keyed by the `?migrate=` value each old site's "moved" page sends. */
 const ALLOWED_SOURCES: Record<string, string> = {
     'dev.vayne.garden': 'https://dev.vayne.garden',
     'eo3.dev': 'https://eo3.dev',

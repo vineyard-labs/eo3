@@ -107,19 +107,19 @@
         }
 
         &:focus-visible:not(:disabled) {
-            outline: 2px solid rgb(var(--P-color-accent, 135 0 0));
+            outline: 2px solid rgb(var(--P-color-accent, 87 73 142));
             outline-offset: 1px;
         }
 
         &.is-active {
-            background: rgb(var(--P-color-accent, 135 0 0));
+            background: rgb(var(--P-color-accent, 87 73 142));
             background-image: none;
             color: rgb(var(--P-color-accent-fg, 255 255 255));
             border-color: transparent;
 
             &:hover:not(:disabled),
             &:focus-visible:not(:disabled) {
-                background: rgb(var(--P-color-accent, 135 0 0));
+                background: rgb(var(--P-color-accent, 87 73 142));
                 color: rgb(var(--P-color-accent-fg, 255 255 255));
                 border-color: transparent;
             }
@@ -243,7 +243,7 @@
         }
 
         &:focus-visible:not(:disabled) {
-            outline: 2px solid rgb(var(--P-color-accent, 135 0 0));
+            outline: 2px solid rgb(var(--P-color-accent, 87 73 142));
             outline-offset: 1px;
         }
 
@@ -261,7 +261,7 @@
         border-color: var(--P-separator, rgba(0, 0, 0, 0.2));
 
         &.is-active {
-            background: rgb(var(--P-color-accent, 135 0 0));
+            background: rgb(var(--P-color-accent, 87 73 142));
             color: rgb(var(--P-color-accent-fg, 255 255 255));
             border-color: transparent;
         }
@@ -297,8 +297,8 @@
     &:hover,
     &:focus-within,
     &.is-editing {
-        border-color: rgb(var(--P-color-accent, 135 0 0) / 0.45);
-        background: rgb(var(--P-color-accent, 135 0 0) / 0.025);
+        border-color: rgb(var(--P-color-accent, 87 73 142) / 0.45);
+        background: rgb(var(--P-color-accent, 87 73 142) / 0.025);
 
         > .eo3-island-bar {
             opacity: 1;
@@ -335,7 +335,7 @@
 
         &:hover {
             opacity: 1;
-            border-color: rgb(var(--P-color-accent, 135 0 0) / 0.55);
+            border-color: rgb(var(--P-color-accent, 87 73 142) / 0.55);
         }
 
         span {
@@ -502,7 +502,7 @@
         margin: 0.35rem 0;
         padding: 0;
         border-radius: 0.45rem;
-        border: 1.5px solid rgb(var(--P-color-accent, 135 0 0) / 0.75);
+        border: 1.5px solid rgb(var(--P-color-accent, 87 73 142) / 0.75);
         background: rgb(var(--P-card-bg, 255 255 255));
         color: rgb(var(--P-color-fg, 0 0 0));
         box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
@@ -574,7 +574,7 @@
         margin: 0;
         border: none;
         border-radius: 0.38rem;
-        background: rgb(var(--P-color-accent, 135 0 0));
+        background: rgb(var(--P-color-accent, 87 73 142));
         background-image: none;
         color: rgb(var(--P-color-accent-fg, 255 255 255));
         box-shadow: none;
@@ -651,7 +651,7 @@
         }
 
         &:focus-visible {
-            outline: 2px solid rgb(var(--P-color-accent, 135 0 0));
+            outline: 2px solid rgb(var(--P-color-accent, 87 73 142));
             outline-offset: 1px;
         }
     }

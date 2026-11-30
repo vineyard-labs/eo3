@@ -355,7 +355,7 @@ describe('line-mapped templates (data-edit-line)', () => {
             );
         });
 
-        it('edits a rich part in eo3’s rich text editor, with its selection toolbar', async () => {
+        it('edits a rich part in fanf.ink’s rich text editor, with its selection toolbar', async () => {
             const { source, q } = await setup(RICH, true);
             const text = q('[data-edit-interactive="part"]')[0];
             mouseDown(text);

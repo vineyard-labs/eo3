@@ -5,13 +5,13 @@
 A style is a look that a writer can put on their text. For example, a style can make text
 look like a note card, a whisper or a text message.
 
-The writer selects some text. Then the writer clicks **✦ Styles** and picks a style. eo3 adds
+The writer selects some text. Then the writer clicks **✦ Styles** and picks a style. fanf.ink adds
 the HTML and the CSS that make the look.
 
 A style pack is a file that holds one or more styles. You can make a pack and give it to other
 writers. They import it, and then they can use your styles.
 
-All the styles that come with eo3 use the same format as your styles. eo3 has no secret
+All the styles that come with fanf.ink use the same format as your styles. fanf.ink has no secret
 features for its own styles. Anything that a built-in style does, your style can also do.
 
 ## How to make a style
@@ -66,25 +66,25 @@ Each style can have these properties:
 | --------------------------- | ------------------------------------------------------------------------------------------------------------ |
 | `label`, `description`      | The name and the short text that **✦ Styles** shows.                                                         |
 | `kind`                      | `inline` puts a `<span>` around the text. `block` puts a `<div>` around paragraphs. `template` inserts HTML. |
-| `className`                 | The main class of the style. Do not start it with `eo3-` or `fx-`. eo3 uses these names.                     |
-| `css`                       | The Work Skin CSS. Do not write `#workskin`. eo3 adds it when it exports.                                    |
+| `className`                 | The main class of the style. Do not start it with `eo3-` or `fx-`. fanf.ink uses these names.                     |
+| `css`                       | The Work Skin CSS. Do not write `#workskin`. fanf.ink adds it when it exports.                                    |
 | `templateHtml`              | For `template`: the HTML to insert. For `inline`: it makes an inline template (see below).                   |
 | `fields`                    | The questions that the writer answers when they apply the style.                                             |
 | `previewSample`             | The sample text in the small preview. For a template, the preview uses it as the selection.                  |
 | `previewHtml`, `previewCss` | HTML and CSS for the small preview only. You do not have to use them.                                        |
-| `extraClasses`              | Other classes that your `css` uses. If you do not give them, eo3 finds them.                                 |
+| `extraClasses`              | Other classes that your `css` uses. If you do not give them, fanf.ink finds them.                                 |
 
 ## Template syntax
 
-A template is HTML with tags in it. eo3 changes each tag into a value. A tag can be anywhere,
+A template is HTML with tags in it. fanf.ink changes each tag into a value. A tag can be anywhere,
 also in an attribute, for example `class="{{alt:in|out}}"`.
 
-eo3 makes values safe before it puts them in the HTML. Then eo3 cleans the result with the
+fanf.ink makes values safe before it puts them in the HTML. Then fanf.ink cleans the result with the
 AO3 rules. Thus the preview shows only what AO3 will keep.
 
-| Tag                                        | eo3 changes it into                                                                 |
+| Tag                                        | fanf.ink changes it into                                                                 |
 | ------------------------------------------ | ----------------------------------------------------------------------------------- |
-| `{{selection}}`                            | The selected text. If the text has many lines, eo3 joins them with `<br>`.          |
+| `{{selection}}`                            | The selected text. If the text has many lines, fanf.ink joins them with `<br>`.          |
 | `{{selection\|Starter text}}`              | The selected text. If the writer selects nothing, the starter text.                 |
 | `<p class="x">{{selection}}</p>`           | One paragraph like this for each selected line.                                     |
 | `{{key}}`, `{{key\|Default}}`              | The value of a field.                                                               |
@@ -94,7 +94,7 @@ AO3 rules. Thus the preview shows only what AO3 will keep.
 
 You can use these tags between `{{#lines}}` and `{{/lines}}`:
 
-| Tag                             | eo3 changes it into                                                                                                                                        |
+| Tag                             | fanf.ink changes it into                                                                                                                                        |
 | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `{{line}}`                      | All of the line.                                                                                                                                           |
 | `{{text}}`, `{{speaker}}`       | For a line like `Name: message`: the message, and the name.                                                                                                |
@@ -104,7 +104,7 @@ You can use these tags between `{{#lines}}` and `{{/lines}}`:
 | `{{#if many-speakers}}`         | True if each line names a speaker, and there are three speakers or more.                                                                                   |
 | `{{#if first}}`, `{{#if last}}` | True for the first line, or for the last line.                                                                                                             |
 
-If your template has a mistake, eo3 tells you. For example, it shows a field name that does
+If your template has a mistake, fanf.ink tells you. For example, it shows a field name that does
 not exist, or an `{{#if}}` that has no `{{/if}}`. You see these messages next to the AO3 checks.
 
 ## Fields
@@ -119,7 +119,7 @@ A field is a question that the writer answers when they apply your style. Exampl
 ]
 ```
 
-When a style has fields, eo3 shows a small form before it applies the style.
+When a style has fields, fanf.ink shows a small form before it applies the style.
 
 -   A text field can have a `default` value, a `placeholder` and `required`.
 -   A toggle (`"type": "toggle"`) is on or off. Use it with `{{#if}}`.
@@ -130,12 +130,12 @@ When a style has fields, eo3 shows a small form before it applies the style.
 
 ## Inline templates
 
-An inline template is an `inline` style that has `templateHtml`. eo3 inserts it as one item.
+An inline template is an `inline` style that has `templateHtml`. fanf.ink inserts it as one item.
 The writer can select it again to change its fields. The writer can also remove it and keep
 its text.
 
 The HTML of an inline template must start with a `<span>` that has the `className` of the
-style. When a writer opens their work again, eo3 uses this class to find the template.
+style. When a writer opens their work again, fanf.ink uses this class to find the template.
 
 The built-in style **Translate on hover** is an inline template:
 
@@ -158,9 +158,9 @@ The built-in style **Translate on hover** is an inline template:
 }
 ```
 
-## How eo3 makes its built-in styles
+## How fanf.ink makes its built-in styles
 
-| Built-in style                   | How eo3 makes it                                                                           |
+| Built-in style                   | How fanf.ink makes it                                                                           |
 | -------------------------------- | ------------------------------------------------------------------------------------------ |
 | Redacted, Small caps, Whisper, … | `inline` styles: a class and some CSS.                                                     |
 | Callout, Letter, Terminal, …     | `block` styles: a class and some CSS.                                                      |

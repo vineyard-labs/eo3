@@ -1,22 +1,22 @@
-# eo3
+# fanf.ink
 
 **A visual, browser-based fic editor and HTML/CSS studio for Archive of Our Own.**
 
 Write directly inside a live AO3 work page with WYSIWYG formatting, one-click AO3-safe effects, shareable style packs, and 14 ready-made workskin templates—then copy clean chapter HTML and validated Work Skin CSS in one click. Everything runs locally in your browser with no account or server required.
 
-[**Open eo3**](https://fanf.ink/) · [**About & Workskin Gallery**](https://fanf.ink/about)
+[**Open fanf.ink**](https://fanf.ink/) · [**About & Workskin Gallery**](https://fanf.ink/about)
 
-![Writing directly on a live AO3 page in eo3 Simple view, showing inline-editable title and author, hover translation, redacted text, a parchment letter block, chat bubbles, the floating side rail, and AO3 export controls](docs/screenshots/hero-wysiwyg.png)
+![Writing directly on a live AO3 page in fanf.ink Simple view, showing inline-editable title and author, hover translation, redacted text, a parchment letter block, chat bubbles, the floating side rail, and AO3 export controls](docs/screenshots/hero-wysiwyg.png)
 
 > Built upon the work of cpsdqs on [prechoster](https://github.com/cpsdqs/prechoster). Eggbug forever!
 
 ---
 
-## Why eo3?
+## Why fanf.ink?
 
 Formatting fancy fics on AO3 usually means wrestling with raw HTML, guessing which CSS properties AO3's sanitizer will silently strip, and copying snippets back and forth between tools.
 
-eo3 fixes that at both ends:
+fanf.ink fixes that at both ends:
 
 - **Write visually, right on the page.** Simple view puts a chrome-less WYSIWYG editor directly inside a live AO3 mockup—edit the work title, author, chapter title, prose, and styled blocks in place.
 - **What you see is what AO3 allows.** Preview and export both run through a port of AO3's real Ruby (`otwarchive`) HTML sanitizer and Work Skin CSS validator, parity-tested against AO3's actual codebase.
@@ -30,7 +30,7 @@ eo3 fixes that at both ends:
 
 Highlight any text to bring up the floating formatting bar—and click its chevron to expand the full three-row toolbar with headings, bold/italic/underline/strikethrough, subscript & superscript, text colors & highlights, links, **ruby / furigana (`漢`)**, images, blockquotes, lists, alignment, RTL, and manual **chapter breaks (`+ Break`)**.
 
-![Highlighting prose in eo3 to open the expanded three-row floating formatting bar over the live AO3 chapter](docs/screenshots/wysiwyg-formatting.png)
+![Highlighting prose in fanf.ink to open the expanded three-row floating formatting bar over the live AO3 chapter](docs/screenshots/wysiwyg-formatting.png)
 
 A compact floating **side rail** stays at the edge of the chapter for quick access to:
 
@@ -63,7 +63,7 @@ Want more styles—or want to design custom effects for less-technical writers t
 - **For designers & coders:** Build **inline styles**, **block wrappers**, **HTML snippet templates** or **inline templates**, with fields writers fill in, `{{#if}}` conditions and per-line `{{#lines}}` repeats (see [Styles and style packs](docs/style-packs.md)). Every built-in style is made the same way, so you can copy one and change it.
 - Live miniature swatch + full chapter previews and real-time AO3 Work Skin validation—then export a single style or bundle a whole pack as `.eo3styles.json` (or copy JSON to share).
 
-Custom styles are saved in your browser's library across all works and are included automatically in full eo3 backups.
+Custom styles are saved in your browser's library across all works and are included automatically in full fanf.ink backups.
 
 ---
 
@@ -87,22 +87,22 @@ Browse live styled vs. unstyled comparisons and download offline bundles in the 
 
 ## Publishing to AO3 & Beyond
 
-eo3 is built for multi-chapter works and real posting workflows—not just one-off snippets:
+fanf.ink is built for multi-chapter works and real posting workflows—not just one-off snippets:
 
 - **Exact AO3 sanitization & Work Skin validation:** Inline styles are automatically lifted into canonical, sorted `eo3-*` classes and merged into one Work Skin with `#workskin` scoping; chapter-specific CSS is scoped automatically to its chapters.
 - **Multi-chapter works & mirroring:** Manage chapters in the panel, share Work Skin rules via **All chapters**, and **mirror** any text, style, or block across multiple chapters (editing it anywhere updates it everywhere, with its CSS emitted once).
 - **Size meter & chapter splitting:** Tracks chapter size against AO3's 500,000-character limit and splits cleanly at top-level blocks—or right at your own `+ Break` (`<!-- eo3:split -->`) markers—while keeping both halves editable.
 - **Posting tracker & Work Skin diffs:** Click **mark as posted** after copying a chapter to record its classes and Work Skin baseline. Later edits show exactly how many styles were added or removed, protect rules still used by already-posted chapters, and let you review and clean up unused styles.
-- **Import existing AO3 works:** Paste an existing Work Skin and chapter HTML to bring an in-progress fic into eo3 without breaking rules on chapters you haven't imported yet.
+- **Import existing AO3 works:** Paste an existing Work Skin and chapter HTML to bring an in-progress fic into fanf.ink without breaking rules on chapters you haven't imported yet.
 - **Crossposting & custom sites:** Switch the preview/export target between **Archive of Our Own**, **wafrn** (parity-tested against wafrn's `sanitize-html` config), **Cohost** (legacy), or **custom sites** defined with declarative, no-code profiles (shared stylesheet, inline styles, `<style>` block, or plain HTML). Posting state is tracked independently per site.
 
 ---
 
 ## Full Power Under the Hood: Nodes View
 
-Every eo3 work is a directed graph of modules. Simple view reads and rewrites that graph automatically (`src/linear.ts`), and you can switch between **simple** and **nodes** anytime in the toolbar.
+Every fanf.ink work is a directed graph of modules. Simple view reads and rewrites that graph automatically (`src/linear.ts`), and you can switch between **simple** and **nodes** anytime in the toolbar.
 
-![eo3 Nodes view showing the module editor list on the left, live AO3 preview on the top right, and the interactive node graph wiring modules and Work Skin CSS to the AO3 output on the bottom right](docs/screenshots/nodes-view.png)
+![fanf.ink Nodes view showing the module editor list on the left, live AO3 preview on the top right, and the interactive node graph wiring modules and Work Skin CSS to the AO3 output on the bottom right](docs/screenshots/nodes-view.png)
 
 Use **Nodes view** whenever you want to:
 

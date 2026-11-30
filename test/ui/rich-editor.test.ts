@@ -609,7 +609,7 @@ describe('TipTapRichEditor component sync & responsiveness', () => {
             ).not.toBeNull();
         }
 
-        // Opening custom EO3 Text style menu works
+        // Opening custom fanf.ink Text style menu works
         act(() => {
             blockStyleBtn!.click();
         });
@@ -1063,7 +1063,7 @@ describe('in-preview inline WYSIWYG and collapsible panel', () => {
             expect(liveStyle!.textContent).not.toMatch(/#workskin[^,{]*#workskin/);
 
             // Adding a `#workskin`-prefixed AO3 block also scopes cleanly inside `#workskin`
-            const ao3MsgFile = EXAMPLE_GROUPS.find((g) => g.title === 'AO3 · Text messages')!;
+            const ao3MsgFile = EXAMPLE_GROUPS.find((g) => g.title === 'Text messages')!;
             const ao3Inst = await instantiateGroupFile(ao3MsgFile);
             act(() => {
                 const lin = doc.linear;

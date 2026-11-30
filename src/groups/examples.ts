@@ -30,7 +30,7 @@ function workskinExample(file: string, title: string, description: string): Grou
         {
             eo3: 'group',
             version: 1,
-            title: 'AO3 · ' + title,
+            title,
             // Every module of the document is in the file, so its indices are the file's too.
             inputs: doc.groups?.[0]?.inputs,
             modules: doc.modules.map((module: any) => ({
@@ -49,7 +49,7 @@ function workskinExample(file: string, title: string, description: string): Grou
 /**
  * Example groups offered in "add node" → Groups. They are ordinary group files, imported the
  * same way as any other, and arrive unwired. Their classes use the `fx-` prefix: `eo3-` is
- * reserved for classes eo3 generates (lifted styles, part wrappers).
+ * reserved for classes fanf.ink generates (lifted styles, part wrappers).
  */
 function example(title: string, description: string, html: string, css: string): GroupFile {
     return described(

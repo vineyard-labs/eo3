@@ -38,7 +38,7 @@ export function workskinDocument(item) {
     } text={withSettings(draft, details)} ${sample.props || ''}/>\n</div>\n`;
     return {
         version: 1,
-        title: 'AO3 · ' + item.title,
+        title: item.title,
         sharedStyles: 1,
         groups: [
             {
@@ -136,7 +136,7 @@ export function workskinGroup(item, doc = workskinDocument(item)) {
     return {
         eo3: 'group',
         version: 1,
-        title: 'AO3 · ' + item.title,
+        title: item.title,
         inputs: doc.groups[0].inputs,
         modules: doc.modules.map(({ graphPos, sends, ...module }) => ({
             ...module,

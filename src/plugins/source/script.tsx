@@ -166,7 +166,7 @@ class ScriptEditor extends PureComponent<ModulePluginProps<ScriptPluginData>> {
                         <code>async</code>) that returns it. Modules sent here as named inputs can
                         be imported as <code>./&lt;name&gt;</code>, and are also passed to that
                         function by name. Types are removed, not checked. Scripts run in a sandbox,
-                        with no access to eo3 or your library, and are stopped after 5 seconds.
+                        with no access to fanf.ink or your library, and are stopped after 5 seconds.
                     </p>
                     {imports?.length ? (
                         <ul>

@@ -16,7 +16,7 @@ const escape = (text) =>
 
 if (!fs.existsSync(path.join(examplesDir, 'catalog.json'))) {
     throw new Error(
-        'EO3 example exports are missing. Run scripts/export-workskin-examples.mjs first.'
+        'fanf.ink example exports are missing. Run scripts/export-workskin-examples.mjs first.'
     );
 }
 
@@ -44,7 +44,7 @@ const cards = catalog
   <div class="eo3-example-info"><h3><a href="/?example=${file}">${title}</a></h3><p>${escape(
             item.description
         )}</p><p class="eo3-writing-syntax"><code>${escape(item.syntax)}</code></p>
-    <div class="eo3-example-links"><a class="eo3-open-example" href="/?example=${file}">Open in EO3 ↗</a><a href="/about/examples/${file}" download>Document ↓</a><a href="/about/examples/${id}-preview.html" target="_blank" rel="noopener">Full preview ↗</a></div>
+    <div class="eo3-example-links"><a class="eo3-open-example" href="/?example=${file}">Open in fanf.ink ↗</a><a href="/about/examples/${file}" download>Document ↓</a><a href="/about/examples/${id}-preview.html" target="_blank" rel="noopener">Full preview ↗</a></div>
     <details class="eo3-writing-guide"><summary>What you type</summary><p>${escape(
         item.writingGuide
     )}</p><pre><code>${escape(
@@ -61,7 +61,7 @@ const cards = catalog
 const aboutFile = path.join(aboutOut, 'index.html');
 const page = fs.readFileSync(aboutFile, 'utf8');
 if (!page.includes('<!-- EO3_GALLERY -->')) {
-    throw new Error('EO3 gallery placeholder is missing in site/about/index.html.');
+    throw new Error('fanf.ink gallery placeholder is missing in site/about/index.html.');
 }
 fs.writeFileSync(aboutFile, page.replace('<!-- EO3_GALLERY -->', cards));
 console.log(`Built /about gallery with ${catalog.length} live workskin examples in ${aboutOut}`);

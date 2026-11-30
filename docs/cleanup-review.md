@@ -6,7 +6,7 @@ also inspected the preview and editor boundaries for follow-up work. It is not a
 that every path in the application has been exhaustively audited.
 
 History was checked against the last upstream cpsdqs commit, `2c85906`. Runtime edits
-are confined to EO3 additions, including EO3-added sections of inherited files. The
+are confined to fanf.ink additions, including EO3-added sections of inherited files. The
 inherited evaluator, live-preview implementation, UI toolkit and examples are unchanged.
 The pre-existing working-tree edit in `src/ui/sidebar.css` is also untouched.
 

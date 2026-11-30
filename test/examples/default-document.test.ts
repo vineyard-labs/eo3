@@ -13,7 +13,7 @@ describe('default introductory document (default.toml)', () => {
     const css = String((doc.modules[1].data as { contents?: string }).contents ?? '');
 
     it('uses rich-text inline editing with managed shared styles and zero AO3 diagnostics', () => {
-        expect(doc.title).toBe('Welcome to eo3');
+        expect(doc.title).toBe('Welcome to fanf.ink');
         expect(doc.modules).toHaveLength(2);
         expect(doc.modules[0].plugin.id).toBe('source.text');
         expect((doc.modules[0].data as { language?: string }).language).toBe(

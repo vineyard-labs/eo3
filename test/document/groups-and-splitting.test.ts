@@ -63,7 +63,7 @@ describe('groups', () => {
                     title: 'Invalid',
                     modules: [{ plugin, data: null }],
                 })
-            ).rejects.toThrow('module type this version of eo3 doesn’t have');
+            ).rejects.toThrow('module type this version of fanf.ink doesn’t have');
         }
         expect(doc.modules).toEqual([]);
         expect(doc.history).toHaveLength(1);
@@ -153,7 +153,7 @@ describe('groups', () => {
         expect(contentsOf(doc, source.id)).toBe('a');
     });
 
-    it('refuses a group file with a module type this eo3 lacks', async () => {
+    it('refuses a group file with a module type this fanf.ink lacks', async () => {
         const doc = new Document();
         await expect(
             doc.insertGroupFile({
@@ -166,7 +166,7 @@ describe('groups', () => {
     });
 
     it('rejects files that are not group files', () => {
-        expect(() => parseGroupFile('{}')).toThrow(/isn’t an eo3 group/);
+        expect(() => parseGroupFile('{}')).toThrow(/isn’t a fanf.ink group/);
         expect(() => parseGroupFile('nope')).toThrow(/JSON/);
     });
 

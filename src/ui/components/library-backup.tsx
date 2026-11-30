@@ -10,7 +10,7 @@ const MAX_IMPORT_BYTES = 100 * 1024 * 1024;
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
 /**
- * Sidebar section: download everything eo3 keeps in this browser as one file, or bring such a
+ * Sidebar section: download everything fanf.ink keeps in this browser as one file, or bring such a
  * file back in as copies. Shown with the sidebar's other sections.
  */
 export function LibraryBackupControls({
@@ -115,7 +115,7 @@ export function LibraryBackupControls({
                 )}
                 {navigator.storage?.persist && (
                     <details className="i-persist">
-                        <summary>Ask the browser to keep eo3’s data</summary>
+                        <summary>Ask the browser to keep fanf.ink’s data</summary>
                         <p>
                             Browsers may clear site data when space runs low. You can ask yours not
                             to; it decides on its own.
@@ -126,7 +126,7 @@ export function LibraryBackupControls({
                                     const granted = await navigator.storage.persist();
                                     setMessage({
                                         text: granted
-                                            ? 'The browser will keep eo3’s data. Keep downloading backups anyway.'
+                                            ? 'The browser will keep fanf.ink’s data. Keep downloading backups anyway.'
                                             : 'The browser said no. Download backups to be safe.',
                                     });
                                 })

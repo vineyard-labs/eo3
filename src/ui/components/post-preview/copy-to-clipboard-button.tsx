@@ -110,8 +110,8 @@ export function CopyToClipboardButton({
             >
                 <div className="copy-to-clipboard-manual" role="alert">
                     <p className="i-explanation">
-                        Your browser didn’t let eo3 copy this for you. Select the text below and
-                        copy it yourself.
+                        Your browser didn’t let fanf.ink copy this for you. Select the text below
+                        and copy it yourself.
                     </p>
                     <textarea
                         ref={manualText}

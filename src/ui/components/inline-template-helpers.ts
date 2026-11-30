@@ -305,7 +305,7 @@ function flattenBlocksToBreaks(root: HTMLElement): void {
 
 /**
  * Makes edited rich HTML (`data-edit="rich"` slots, `data-edit-mode="rich"` line parts) safe to
- * show and save: AO3's sanitizer, but keeping `style` attributes, which eo3 moves into the Work
+ * show and save: AO3's sanitizer, but keeping `style` attributes, which fanf.ink moves into the Work
  * Skin on export so AO3 never sees them. Paragraphs become `<br>`s inside phrasing hosts. It is
  * parsed in an inert document, so nothing in it loads or runs.
  */

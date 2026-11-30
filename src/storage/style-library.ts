@@ -11,7 +11,7 @@ import {
 /**
  * Browser library of user-created and imported custom styles (`localStorage`), shared across all
  * works in this browser. Export as `.eo3styles.json` to share with other writers or move between
- * browsers (and included automatically in full eo3 backups).
+ * browsers (and included automatically in full fanf.ink backups).
  */
 const STORAGE_KEY = 'eo3:style-library';
 
