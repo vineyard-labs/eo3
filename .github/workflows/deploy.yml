@@ -1,8 +1,9 @@
-# Builds eo3 (app + workskin examples + /about gallery) and deploys it to eo3.dev
-# on Cloudflare Workers.
+# Builds eo3 (app + workskin examples + /about gallery) and deploys it to fanf.ink
+# on Cloudflare Workers. Once fanf.ink is verified live, eo3.dev (the old domain) is
+# deployed as the "moved" page in site/legacy, which hands saved works over to fanf.ink.
 #
 # Secrets:
-#   CLOUDFLARE_API_TOKEN (Workers Scripts edit + eo3.dev Workers Routes/DNS edit)
+#   CLOUDFLARE_API_TOKEN (Workers Scripts edit + Workers Routes/DNS edit on fanf.ink and eo3.dev)
 #   CLOUDFLARE_ACCOUNT_ID
 name: Deploy
 
@@ -12,7 +13,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: deploy-eo3-dev
+  group: deploy-fanf-ink
   cancel-in-progress: false
 
 permissions:
@@ -22,6 +23,21 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
+      # Fail before deploying anything if the token can't reach both zones.
+      - name: Check the API token can reach fanf.ink and eo3.dev
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          for zone in fanf.ink eo3.dev; do
+            n=$(curl -fsS -H "Authorization: Bearer $CF_TOKEN" \
+              "https://api.cloudflare.com/client/v4/zones?name=$zone" | jq '.result | length')
+            if [ "$n" != "1" ]; then
+              echo "::error::CLOUDFLARE_API_TOKEN can't see the $zone zone. Add it to the token (Workers Routes + DNS edit)."
+              exit 1
+            fi
+            echo "$zone: token has access"
+          done
+
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
@@ -44,5 +60,17 @@ jobs:
           wranglerVersion: '4'
           command: deploy
 
-      - name: Verify eo3.dev entry page
-        run: node scripts/verify-deploy.mjs https://eo3.dev
+      - name: Verify fanf.ink entry page
+        run: node scripts/verify-deploy.mjs https://fanf.ink
+
+      # Only after fanf.ink is live, so eo3.dev never forwards anyone to a missing site.
+      - name: Deploy eo3.dev moved page
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: '4'
+          command: deploy --config wrangler.legacy.jsonc
+
+      - name: Verify eo3.dev moved page
+        run: node scripts/verify-legacy-deploy.mjs https://eo3.dev https://fanf.ink

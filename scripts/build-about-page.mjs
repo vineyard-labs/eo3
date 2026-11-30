@@ -1,6 +1,6 @@
 /**
  * Assembles the /about workskin gallery and static error page into dist/ so dist/
- * is a complete deployable site for eo3.dev.
+ * is a complete deployable site for fanf.ink.
  */
 import fs from 'node:fs';
 import path from 'node:path';

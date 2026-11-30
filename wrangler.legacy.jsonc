@@ -1,0 +1,12 @@
+// eo3.dev after the move to fanf.ink: a static page that offers to move each browser's saved
+// works to fanf.ink (they can't follow a redirect, since storage is per domain), plus 301s for
+// every other path. `wrangler deploy --config wrangler.legacy.jsonc` replaces the old eo3.dev app.
+{
+  "name": "eo3-dev",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./site/legacy",
+    "not_found_handling": "404-page"
+  },
+  "routes": [{ "pattern": "eo3.dev", "custom_domain": true }]
+}

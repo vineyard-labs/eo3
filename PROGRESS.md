@@ -10,6 +10,20 @@ update it whenever a step lands (what changed, what's next, anything surprising)
 
 ## Status
 
+2026-11-30 — **Moved to fanf.ink.** The app now deploys to `fanf.ink` (Worker `fanf-ink`,
+`wrangler.jsonc`). `eo3.dev` becomes `site/legacy/` (Worker `eo3-dev`, `wrangler.legacy.jsonc`):
+its `/` reads the browser's saved works and offers to move them to fanf.ink, the same handoff
+dev.vayne.garden/eo3 uses, and every other path 301s or forwards to the same path on fanf.ink.
+`origin-migration.ts` accepts `?migrate=eo3.dev` alongside `dev.vayne.garden`. The deploy
+workflow only replaces eo3.dev after fanf.ink is verified live. Needs the fanf.ink zone in the
+Cloudflare account and the API token extended to it; the workflow checks the token first.
+dev.vayne.garden/eo3 now points at fanf.ink (that repo).
+
+2026-11-30 — **Less AO3-like branding** (asked for by AO3). The AO3 target's mascot is now the
+eo3 logo (`assets/eo3-logo.svg`), and the logo, favicon, /about, 404 and the AO3 preview's
+header and footer use purple (`#7960df`, deeper `#5b41c2` under white text) instead of AO3's red.
+Rules in the AO3 stylesheet that reach the work itself keep AO3's colors so previews stay true.
+
 2026-11-27 — **Styles are all user-makeable.** Audit of the built-in ✦ Styles and the
 bundled workskins for anything users couldn't make themselves.
 

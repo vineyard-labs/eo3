@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { setTimeout as delay } from 'node:timers/promises';
 
-const origin = (process.argv[2] || 'https://eo3.dev').replace(/\/$/, '');
+const origin = (process.argv[2] || 'https://fanf.ink').replace(/\/$/, '');
 const expected = await readFile('dist/index.html');
 const sha1 = (body) => createHash('sha1').update(body).digest('hex');
 const expectedHash = sha1(expected);

@@ -1,11 +1,12 @@
 // Static site on Cloudflare Workers (assets only, no Worker code).
-// `wrangler deploy` ships dist/ to eo3.dev.
+// `wrangler deploy` ships dist/ to fanf.ink. eo3.dev, the old domain, is a separate Worker:
+// see wrangler.legacy.jsonc.
 {
-  "name": "eo3-dev",
+  "name": "fanf-ink",
   "compatibility_date": "2026-10-01",
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page"
   },
-  "routes": [{ "pattern": "eo3.dev", "custom_domain": true }]
+  "routes": [{ "pattern": "fanf.ink", "custom_domain": true }]
 }

@@ -3,8 +3,10 @@ import { importBackup, LibraryBackup, parseBackup } from './backup';
 
 const MAX_MIGRATION_BYTES = 100 * 1024 * 1024;
 
+/** Where eo3 used to live, keyed by the `?migrate=` value each old site's "moved" page sends. */
 const ALLOWED_SOURCES: Record<string, string> = {
     'dev.vayne.garden': 'https://dev.vayne.garden',
+    'eo3.dev': 'https://eo3.dev',
 };
 
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
@@ -45,7 +47,8 @@ export interface OriginMigrationOptions {
 }
 
 /**
- * Coordinates a one-click library transfer from the previous origin (`dev.vayne.garden/eo3/`).
+ * Coordinates a one-click library transfer from a previous origin (`dev.vayne.garden/eo3/` or
+ * `eo3.dev`), whose "moved" page opens this one with `?migrate=<source>`.
  * Only accepts payloads from the explicitly allowlisted opener origin and validates them through
  * `parseBackup` before asking the user to confirm importing as non-destructive copies.
  */
@@ -60,6 +63,8 @@ export function listenForOriginMigration({
     if (!expectedOrigin || !win.opener) return () => {};
 
     const opener = win.opener as Window;
+    const from = new URL(expectedOrigin).host;
+    const here = win.location.host;
     let handled = false;
 
     const onMessage = (event: MessageEvent) => {
@@ -79,8 +84,8 @@ export function listenForOriginMigration({
                 const backup = parseBackup(data.backup);
                 const summary = formatBackupSummary(backup);
                 const accepted = await confirm(
-                    `Found ${summary} saved in this browser on dev.vayne.garden.\n\nImport them into eo3.dev? Everything is added as copies, so nothing already on eo3.dev is replaced.`,
-                    'Move library from dev.vayne.garden?',
+                    `Found ${summary} saved in this browser on ${from}.\n\nImport them into ${here}? Everything is added as copies, so nothing already on ${here} is replaced.`,
+                    `Move library from ${from}?`,
                     'Import library'
                 );
                 clearMigrationParam(win);
@@ -103,8 +108,8 @@ export function listenForOriginMigration({
                     expectedOrigin
                 );
                 await alert(
-                    `Imported ${summary} from dev.vayne.garden into eo3.dev.`,
-                    'Library moved to eo3.dev'
+                    `Imported ${summary} from ${from} into ${here}.`,
+                    `Library moved to ${here}`
                 );
             } catch (error) {
                 clearMigrationParam(win);
@@ -115,7 +120,7 @@ export function listenForOriginMigration({
                 await alert(
                     `Couldn’t import your library automatically (${String(
                         error
-                    )}). Download a backup file on dev.vayne.garden/eo3/ and use Backups → import backup… here instead.`,
+                    )}). Download a backup file on ${from} and use Backups → import backup… here instead.`,
                     'Couldn’t move library'
                 );
             }

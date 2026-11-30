@@ -1,0 +1,5 @@
+/about https://fanf.ink/about 301
+/about/ https://fanf.ink/about/ 301
+/about/* https://fanf.ink/about/:splat 301
+/assets/* https://fanf.ink/assets/:splat 301
+/workskin-examples/* https://fanf.ink/workskin-examples/:splat 301
