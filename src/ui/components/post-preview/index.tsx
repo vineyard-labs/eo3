@@ -235,6 +235,7 @@ export function PostPreview({
     onPruneProtectedStyles,
     onSplitPart,
     chapterBody,
+    editPanel,
 }: PostPreview.Props) {
     const partIndex = Math.max(
         0,
@@ -463,6 +464,7 @@ export function PostPreview({
         renderErrors,
         asyncErrors,
         chapterBody,
+        editPanel,
     };
 
     const proseRenderer = (
@@ -565,6 +567,8 @@ namespace PostPreview {
         onSplitPart: (partId: string, fits: (html: string) => boolean) => string | null;
         /** Optional inline editor rendered in place of static chapter HTML inside the target mockup. */
         chapterBody?: React.ReactNode;
+        /** The editor's side panel, when this view has one. */
+        editPanel?: { open: boolean; onOpen: () => void };
     }
 }
 

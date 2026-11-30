@@ -4976,6 +4976,46 @@ IN REVIEW: this block is very old (2008), a bit wonky and has an unexpected effe
     margin: 0;
     padding: 0;
 
+    /* The chapter's word count and the button that opens the edit panel, above the chapter. */
+    .chapter-edit-tools {
+        float: right;
+        display: flex;
+        align-items: center;
+        gap: 0.75em;
+        margin-right: 8px;
+
+        /* AO3's buttons look the same when disabled; this one is while the panel is open. */
+        .action:disabled {
+            opacity: 0.5;
+            cursor: default;
+            box-shadow: none;
+        }
+    }
+
+    /* AO3 turns its buttons red on hover and focus; the preview's own controls use the accent. */
+    .chapter-edit-tools,
+    .post-header,
+    #feedback {
+        .action:hover,
+        .action:focus,
+        .actions button:hover,
+        .actions button:focus {
+            color: $eo3-accent;
+        }
+    }
+
+    .chapter-word-count,
+    .post-word-count {
+        font-size: 0.9em;
+        opacity: 0.75;
+        white-space: nowrap;
+    }
+
+    .post-word-count {
+        line-height: 1.5;
+        padding-top: 2px;
+    }
+
     /* Titles and byline edited in place: the hidden copy sizes the field to its text. */
     .eo3-preface-field {
         display: inline-grid;

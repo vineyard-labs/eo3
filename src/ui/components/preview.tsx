@@ -163,6 +163,14 @@ export function Preview({
                                 />
                             ) : undefined
                         }
+                        editPanel={
+                            onTogglePanel
+                                ? {
+                                      open: panelOpen,
+                                      onOpen: () => (onOpenPanel ?? onTogglePanel)(),
+                                  }
+                                : undefined
+                        }
                     />
                 </div>
             );

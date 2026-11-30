@@ -293,6 +293,9 @@ Each entry: the files that implement it (most important first), its tests, and w
     hand. Tests: `test/ui/copy-button.test.ts`.
 -   The mockup has no work details box (tags, dates, stats): those could only be made-up
     examples.
+-   Above the chapter, the mockup shows the chapter's word count and an "Open edit panel"
+    button (`editPanel`, passed down from `preview.tsx`); an approximate count sits next to the
+    size at the bottom. Tests: `test/ui/ao3-preview-chrome.test.ts`.
 -   The chapter title is edited in place too (`onPartTitleChange`), like the title and byline.
 -   The work title and byline are edited in place in the AO3 mockup (`PrefaceField` in
     `preview-chrome.tsx`, via `onWorkTitleChange` / `onAuthorChange` in

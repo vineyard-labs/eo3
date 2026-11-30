@@ -180,6 +180,8 @@ export interface SiteTargetPreviewProps<Config extends JsonValue> {
     asyncErrors: ErrorMessage[];
     /** Optional inline editor rendered in place of static chapter HTML inside the target mockup. */
     chapterBody?: ReactNode;
+    /** The editor's side panel (chapters, HTML & modules), when this view has one. */
+    editPanel?: { open: boolean; onOpen: () => void };
 }
 
 /**

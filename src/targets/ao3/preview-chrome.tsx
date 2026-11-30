@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import parse from 'html-react-parser';
 import { DirPopover } from '../../uikit/dir-popover';
 import { CopyToClipboardButton } from '../../ui/components/post-preview/copy-to-clipboard-button';
@@ -8,6 +8,7 @@ import { SiteTargetPreviewProps, ErrorMessage as GenericErrorMessage } from '../
 import { RenderConfig } from './config';
 import { ERRORS, AO3_APPROX_MAX_PAYLOAD_SIZE } from './diagnostics';
 import { EXPORT_ACTIONS } from './export-actions';
+import { countWords } from '../../util/word-count';
 
 function ErrorList({ errors }: { errors: GenericErrorMessage[] }) {
     const seenTypes = new Set<string>();
@@ -111,12 +112,15 @@ export function Ao3PreviewHeader({
     renderErrors,
     asyncErrors,
     chapterBody,
+    editPanel,
 }: SiteTargetPreviewProps<RenderConfig>) {
     const errorBtn = useRef<HTMLButtonElement>(null);
     const [errorsOpen, setErrorsOpen] = useState(false);
 
     const errorCount = renderErrors.length + asyncErrors.length;
     const html = exportOutput.get('html') ?? '';
+    const words = useMemo(() => countWords(html), [html]);
+    const wordsLabel = `${words.toLocaleString('en-US')} word${words === 1 ? '' : 's'}`;
 
     return (
         <React.Fragment>
@@ -429,12 +433,25 @@ export function Ao3PreviewHeader({
                                                         </DirPopover>
                                                     </span>
                                                 </div>
-                                                <button
-                                                    className="action"
-                                                    style={{ float: 'right', marginRight: '8px' }}
-                                                >
-                                                    Edit Chapter
-                                                </button>
+                                                <div className="chapter-edit-tools">
+                                                    <span className="chapter-word-count">
+                                                        {wordsLabel}
+                                                    </span>
+                                                    {editPanel && (
+                                                        <button
+                                                            className="action"
+                                                            disabled={editPanel.open}
+                                                            title={
+                                                                editPanel.open
+                                                                    ? 'The edit panel is open'
+                                                                    : undefined
+                                                            }
+                                                            onClick={editPanel.onOpen}
+                                                        >
+                                                            Open edit panel
+                                                        </button>
+                                                    )}
+                                                </div>
 
                                                 <div className="chapter preface group">
                                                     <h3 className="title">
@@ -462,6 +479,12 @@ export function Ao3PreviewHeader({
                             <div id="feedback" className="feedback">
                                 <h3 className="landmark heading">Actions</h3>
                                 <div className="post-footer-simulate">
+                                    <span
+                                        className="post-word-count"
+                                        title="Counted here; AO3's count can differ slightly"
+                                    >
+                                        ≈ {wordsLabel}
+                                    </span>
                                     <PostSize size={html.length} />
                                     <SplitPrompt
                                         sizing={sizing}
