@@ -2,6 +2,11 @@
 // source: https://archiveofourown.org/stylesheets/skins/skin_1_default/1_site_screen_.css
 // (mirrored at https://github.com/otwcode/otwarchive/tree/master/public/stylesheets/site/2.0)
 
+// eo3's accent replaces AO3's red (#900) in the preview chrome: the header, footer and eo3's own
+// controls. Rules that can reach the work itself (links, headings) keep AO3's colors so the
+// preview stays faithful.
+$eo3-accent: #7960df;
+
 @mixin ao3-content {
     /* == CORE: basic functional layout
 https://otwcode.github.io/docs/stylesheets-views.html#core
@@ -506,7 +511,7 @@ notice that CSS3 declarations sit are indented twice (four spaces) and always co
 
     /* 1.714em x 14px = 24px */
     #header .heading a {
-        color: #900;
+        color: $eo3-accent;
         font-size: 1.714em;
         line-height: 1.75em;
     }
@@ -600,7 +605,7 @@ notice that CSS3 declarations sit are indented twice (four spaces) and always co
 
     #header .user a:hover,
     #header .user a:focus {
-        color: #900;
+        color: $eo3-accent;
         border-radius: 0.25em;
     }
 
@@ -696,7 +701,7 @@ notice that CSS3 declarations sit are indented twice (four spaces) and always co
     /* primary navigation */
 
     #header .primary {
-        background: #900 url(/images/skins/textures/tiles/red-ao3.png);
+        background: $eo3-accent;
         padding: 0 0;
         width: 100%;
         box-shadow: inset 0 -6px 10px rgba(0, 0, 0, 0.35), 1px 1px 3px -1px rgba(0, 0, 0, 0.25),
@@ -855,22 +860,6 @@ https://otwcode.github.io/docs/patterns/regions.html#main-region
         padding: 2em 7.5em 3.5em;
     }
 
-    #main.errors {
-        background: url('/images/ao3_logos/sadface.png') top right no-repeat;
-    }
-
-    #main.error-502 {
-        background: url('/images/ao3_logos/ao3-502.png') top right no-repeat;
-    }
-
-    #main.error-503-maintenance {
-        background: url('/images/ao3_logos/logo-ruby.png') top right no-repeat;
-    }
-
-    #main.session {
-        background: url('/images/logo.png') 0.5em 3em no-repeat;
-    }
-
     #main.authentication {
         background: none;
     }
@@ -891,7 +880,7 @@ https://otwcode.github.io/docs/patterns/regions.html#footer-region
 */
 
     #footer {
-        background: #900 url('/images/skins/textures/tiles/red-ao3.png');
+        background: $eo3-accent;
         border-top: 2px solid;
         color: #fff;
         float: left;
@@ -5045,7 +5034,7 @@ IN REVIEW: this block is very old (2008), a bit wonky and has an unexpected effe
 
             &:focus {
                 outline: none;
-                border-color: #900;
+                border-color: $eo3-accent;
                 background: #fff8;
             }
         }
@@ -5082,7 +5071,7 @@ IN REVIEW: this block is very old (2008), a bit wonky and has an unexpected effe
 
         &:hover,
         &:focus {
-            color: #900;
+            color: $eo3-accent;
             border-top: 1px solid #999;
             border-left: 1px solid #999;
             box-shadow: inset 2px 2px 2px #bbb;

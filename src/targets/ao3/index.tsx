@@ -7,7 +7,7 @@ import { EXPORT_ACTIONS } from './export-actions';
 import { exportWork } from './export';
 import './styles.scss';
 // @ts-ignore
-import mascot from './mascot.svg?raw';
+import mascot from '../../../assets/eo3-logo.svg?raw';
 
 const plugin: SiteTargetPlugin<RenderConfig> = {
     id: 'ao3',
@@ -40,7 +40,7 @@ const plugin: SiteTargetPlugin<RenderConfig> = {
 
     exportActions: EXPORT_ACTIONS,
 
-    // AO3 doesn't have a separate mascot pose for each state, so reuse it for both.
+    // eo3's own logo, not AO3's; it has one pose, so it serves for both states.
     outputMascot: { awake: mascot, asleep: mascot },
 };
 
