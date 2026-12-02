@@ -66,6 +66,25 @@ function PostSize({ size }: { size: number }) {
     );
 }
 
+function ChromeGlyph({
+    width,
+    small,
+    muted,
+    accent,
+}: {
+    width: number;
+    small?: boolean;
+    muted?: boolean;
+    accent?: boolean;
+}) {
+    const className =
+        'eo3-chrome-glyph' +
+        (small ? ' is-small' : '') +
+        (muted ? ' is-muted' : '') +
+        (accent ? ' is-accent' : '');
+    return <span className={className} style={{ width: `${width}em` }} />;
+}
+
 /**
  * The work's title, byline or chapter title, edited in place: it looks like the text AO3 shows
  * (Work Skin styles apply to it too), with a faint dashed underline to say it can be edited.
@@ -126,237 +145,80 @@ export function Ao3PreviewHeader({
         <React.Fragment>
             <div className="prose-container ao3-main">
                 <div id="outer" className="wrapper inner-prose prose p-prose co-prose ao3-renderer">
-                    <ul id="skiplinks">
-                        <li>
-                            <a href="#main">Main Content</a>
-                        </li>
-                    </ul>
-                    <header id="header" className="region">
+                    <header id="header" className="region eo3-chrome-inert" aria-hidden="true">
                         <h1 className="heading">
-                            <a href="/">
-                                <span>fanf.ink</span>
-                            </a>
+                            <span className="eo3-chrome-brand">fanf.ink</span>
                         </h1>
 
-                        <nav id="greeting" aria-label="User">
+                        <div id="greeting">
                             <ul className="user navigation actions">
-                                <li className="dropdown">
-                                    <a
-                                        className="dropdown-toggle"
-                                        data-toggle="dropdown"
-                                        data-target="#"
-                                    >
-                                        Hi, User!
-                                    </a>
-                                    <ul className="menu dropdown-menu">
-                                        <li>
-                                            <a>My Dashboard</a>
-                                        </li>
-                                        <li>
-                                            <a>My Subscriptions</a>
-                                        </li>
-                                        <li>
-                                            <a>My Works</a>
-                                        </li>
-                                        <li>
-                                            <a>My Bookmarks</a>
-                                        </li>
-                                        <li>
-                                            <a>My History</a>
-                                        </li>
-                                        <li>
-                                            <a>My Preferences</a>
-                                        </li>
-                                    </ul>
-                                </li>
-                                <li className="dropdown" aria-haspopup="true">
-                                    <a
-                                        className="dropdown-toggle"
-                                        data-toggle="dropdown"
-                                        data-target="#"
-                                    >
-                                        Post
-                                    </a>
-                                    <ul className="menu dropdown-menu">
-                                        <li>
-                                            <a>New Work</a>
-                                        </li>
-                                        <li>
-                                            <a>Import Work</a>
-                                        </li>
-                                    </ul>
+                                <li>
+                                    <span className="eo3-chrome-user-item">
+                                        <ChromeGlyph width={1.4} />
+                                        <ChromeGlyph width={2.8} />
+                                    </span>
                                 </li>
                                 <li>
-                                    <a>Log Out</a>
+                                    <span className="eo3-chrome-user-item">
+                                        <ChromeGlyph width={2.3} />
+                                    </span>
+                                </li>
+                                <li>
+                                    <span className="eo3-chrome-user-item">
+                                        <ChromeGlyph width={1.8} />
+                                        <ChromeGlyph width={1.8} />
+                                    </span>
                                 </li>
                             </ul>
 
-                            <p className="icon">
-                                <a>
-                                    <img alt="" className="icon" />
-                                </a>
-                            </p>
-                        </nav>
+                            <span className="eo3-chrome-avatar">
+                                <svg viewBox="0 0 24 24" width="16" height="16">
+                                    <circle cx="12" cy="9" r="3.6" fill="currentColor" />
+                                    <path
+                                        d="M5.5 19.2c1.2-3.1 3.7-4.7 6.5-4.7s5.3 1.6 6.5 4.7"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        strokeWidth="2.1"
+                                        strokeLinecap="round"
+                                    />
+                                </svg>
+                            </span>
+                        </div>
 
-                        <nav aria-label="Site">
+                        <div className="eo3-chrome-primary-wrap">
                             <ul className="primary navigation actions">
-                                <li className="dropdown" aria-haspopup="true">
-                                    <a
-                                        className="dropdown-toggle"
-                                        data-toggle="dropdown"
-                                        data-target="#"
-                                    >
-                                        Fandoms
-                                    </a>
-                                    <ul className="menu dropdown-menu">
-                                        <li>
-                                            <a>All Fandoms</a>
-                                        </li>
-                                        <li id="medium_5">
-                                            <a>Anime &amp; Manga</a>
-                                        </li>
-                                        <li id="medium_3">
-                                            <a>Books &amp; Literature</a>
-                                        </li>
-                                        <li id="medium_4">
-                                            <a>Cartoons &amp; Comics &amp; Graphic Novels</a>
-                                        </li>
-                                        <li id="medium_7">
-                                            <a>Celebrities &amp; Real People</a>
-                                        </li>
-                                        <li id="medium_2">
-                                            <a>Movies</a>
-                                        </li>
-                                        <li id="medium_6">
-                                            <a>Music &amp; Bands</a>
-                                        </li>
-                                        <li id="medium_8">
-                                            <a>Other Media</a>
-                                        </li>
-                                        <li id="medium_30198">
-                                            <a>Theater</a>
-                                        </li>
-                                        <li id="medium_1">
-                                            <a>TV Shows</a>
-                                        </li>
-                                        <li id="medium_476">
-                                            <a>Video Games</a>
-                                        </li>
-                                        <li id="medium_9971">
-                                            <a>Uncategorized Fandoms</a>
-                                        </li>
-                                    </ul>
+                                <li>
+                                    <span className="eo3-chrome-primary-item">
+                                        <ChromeGlyph width={4.4} />
+                                    </span>
                                 </li>
-                                <li className="dropdown" aria-haspopup="true">
-                                    <a
-                                        className="dropdown-toggle"
-                                        data-toggle="dropdown"
-                                        data-target="#"
-                                    >
-                                        Browse
-                                    </a>
-                                    <ul className="menu dropdown-menu">
-                                        <li>
-                                            <a>Works</a>
-                                        </li>
-                                        <li>
-                                            <a>Bookmarks</a>
-                                        </li>
-                                        <li>
-                                            <a>Tags</a>
-                                        </li>
-                                        <li>
-                                            <a>Collections</a>
-                                        </li>
-                                    </ul>
+                                <li>
+                                    <span className="eo3-chrome-primary-item">
+                                        <ChromeGlyph width={3.6} />
+                                    </span>
                                 </li>
-                                <li className="dropdown" aria-haspopup="true">
-                                    <a
-                                        className="dropdown-toggle"
-                                        data-toggle="dropdown"
-                                        data-target="#"
-                                    >
-                                        Search
-                                    </a>
-                                    <ul className="menu dropdown-menu">
-                                        <li>
-                                            <a>Works</a>
-                                        </li>
-                                        <li>
-                                            <a>Bookmarks</a>
-                                        </li>
-                                        <li>
-                                            <a>Tags</a>
-                                        </li>
-                                        <li>
-                                            <a>People</a>
-                                        </li>
-                                    </ul>
+                                <li>
+                                    <span className="eo3-chrome-primary-item">
+                                        <ChromeGlyph width={3.4} />
+                                    </span>
                                 </li>
-                                <li className="dropdown" aria-haspopup="true">
-                                    <a
-                                        className="dropdown-toggle"
-                                        data-toggle="dropdown"
-                                        data-target="#"
-                                    >
-                                        About
-                                    </a>
-                                    <ul className="menu dropdown-menu">
-                                        <li>
-                                            <a>About Us</a>
-                                        </li>
-                                        <li>
-                                            <a>News</a>
-                                        </li>
-                                        <li>
-                                            <a>FAQ</a>
-                                        </li>
-                                        <li>
-                                            <a>Wrangling Guidelines</a>
-                                        </li>
-                                        <li>
-                                            <a
-                                                href="https://archiveofourown.org/donate"
-                                                target="_blank"
-                                            >
-                                                Donate or Volunteer
-                                            </a>
-                                        </li>
-                                    </ul>
+                                <li>
+                                    <span className="eo3-chrome-primary-item">
+                                        <ChromeGlyph width={3.0} />
+                                    </span>
                                 </li>
                                 <li className="search">
-                                    <form className="search" id="search">
-                                        <fieldset>
-                                            <p>
-                                                <label className="landmark" htmlFor="site_search">
-                                                    Work Search
-                                                </label>
-                                                <input
-                                                    disabled
-                                                    className="text"
-                                                    id="site_search"
-                                                    aria-describedby="site_search_tooltip"
-                                                    type="text"
-                                                    name="work_search[query]"
-                                                ></input>
-                                                <span
-                                                    className="tip"
-                                                    role="tooltip"
-                                                    id="site_search_tooltip"
-                                                >
-                                                    tip: arthur merlin words&gt;1000 sort:hits
-                                                </span>
-                                                <span className="submit actions">
-                                                    <button disabled className="button">
-                                                        Search
-                                                    </button>
-                                                </span>
-                                            </p>
-                                        </fieldset>
-                                    </form>
+                                    <div className="eo3-chrome-search">
+                                        <span className="eo3-chrome-search-input">
+                                            <ChromeGlyph width={4.8} muted />
+                                        </span>
+                                        <span className="eo3-chrome-btn eo3-chrome-search-btn">
+                                            <ChromeGlyph width={2.8} />
+                                        </span>
+                                    </div>
                                 </li>
                             </ul>
-                        </nav>
+                        </div>
 
                         <div className="clear"></div>
                     </header>
@@ -455,7 +317,10 @@ export function Ao3PreviewHeader({
 
                                                 <div className="chapter preface group">
                                                     <h3 className="title">
-                                                        <a>Chapter {part.index + 1}</a>:{' '}
+                                                        <a className="eo3-chrome-dead-link">
+                                                            Chapter {part.index + 1}
+                                                        </a>
+                                                        :{' '}
                                                         <PrefaceField
                                                             label="Chapter title"
                                                             placeholder="Chapter Title"
@@ -508,112 +373,91 @@ export function Ao3PreviewHeader({
 
                                 <div id="kudos_message"></div>
 
-                                <h3 className="landmark heading">Kudos</h3>
-                                <div id="kudos">
-                                    <p className="kudos">
-                                        <a href="https://archiveofourown.org/users/vaynegarden">
-                                            vaynegarden
-                                        </a>{' '}
-                                        and 39 guests left kudos on this work!
-                                    </p>
-                                </div>
-
-                                <h3 className="landmark heading">
-                                    <a id="comments">Comments</a>
-                                </h3>
-                                <div id="add_comment_placeholder" title="top level comment">
-                                    <div id="add_comment">
-                                        <div className="post comment">
-                                            <form
-                                                className="new_comment"
-                                                acceptCharset="UTF-8"
-                                                method="post"
-                                            >
-                                                <input type="hidden" name="authenticity_token" />
-                                                <fieldset>
-                                                    <legend>Post Comment</legend>
-
-                                                    <h4 className="heading">
-                                                        Comment as{' '}
-                                                        <select
-                                                            style={{
-                                                                pointerEvents: 'none',
-                                                            }}
-                                                            title="Choose Name"
-                                                            name="comment[pseud_id]"
-                                                        >
-                                                            <option>User</option>
-                                                        </select>
-                                                    </h4>
-
-                                                    <p className="footnote">
-                                                        Plain text with limited HTML{' '}
-                                                        <a
-                                                            className="help symbol question modal modal-attached"
-                                                            aria-label="Html help"
-                                                        >
-                                                            <span className="symbol question">
-                                                                <span>?</span>
-                                                            </span>
-                                                        </a>
-                                                    </p>
-
-                                                    <p>
-                                                        <label className="landmark">Comment</label>
-                                                        <textarea
-                                                            style={{
-                                                                pointerEvents: 'none',
-                                                            }}
-                                                            className="comment_form observe_textlength"
-                                                            title="Enter Comment"
-                                                            name="comment[comment_content]"
-                                                        ></textarea>
-                                                        <span
-                                                            role="alert"
-                                                            className=" LV_validation_message LV_valid"
-                                                        ></span>
-                                                        <input
-                                                            type="hidden"
-                                                            name="controller_name"
-                                                            value="chapters"
-                                                        />
-                                                    </p>
-                                                    <p className="character_counter">
-                                                        <span
-                                                            className="value"
-                                                            data-maxlength="10000"
-                                                        >
-                                                            1000
-                                                        </span>{' '}
-                                                        characters left
-                                                    </p>
-                                                    <p className="submit actions">
-                                                        <input
-                                                            disabled
-                                                            type="submit"
-                                                            name="commit"
-                                                            value="Comment"
-                                                            data-disable-with="Please wait..."
-                                                        />
-                                                    </p>
-                                                </fieldset>
-                                            </form>
-                                        </div>
-                                        <div className="clear"></div>
+                                <div id="kudos" className="eo3-chrome-inert" aria-hidden="true">
+                                    <div className="kudos eo3-chrome-kudos">
+                                        <span className="eo3-chrome-kudos-mark">
+                                            <svg viewBox="0 0 24 24" width="20" height="20">
+                                                <path
+                                                    d="M12 3.5 14.6 9.4 20.5 12 14.6 14.6 12 20.5 9.4 14.6 3.5 12 9.4 9.4Z"
+                                                    fill="currentColor"
+                                                />
+                                            </svg>
+                                        </span>
+                                        <span className="eo3-chrome-glyph-row">
+                                            <ChromeGlyph width={5.2} accent />
+                                            <ChromeGlyph width={1.8} />
+                                            <ChromeGlyph width={1.4} />
+                                            <ChromeGlyph width={3.2} />
+                                            <ChromeGlyph width={2.1} />
+                                            <ChromeGlyph width={2.8} />
+                                            <ChromeGlyph width={1.4} />
+                                            <ChromeGlyph width={2.0} />
+                                            <ChromeGlyph width={2.6} />
+                                        </span>
                                     </div>
                                 </div>
-                                <div id="modal-bg" className="modal-closer">
-                                    <div className="loading"></div>
-                                </div>
-                                <div id="modal-wrap" className="modal-closer">
-                                    <div id="modal">
-                                        <div className="content userstuff"></div>
-                                        <div className="footer">
-                                            <span className="title"></span>
-                                            <a className="action modal-closer" href="#">
-                                                Close
-                                            </a>
+
+                                <div
+                                    id="add_comment_placeholder"
+                                    className="eo3-chrome-inert"
+                                    aria-hidden="true"
+                                >
+                                    <div id="add_comment">
+                                        <div className="post comment">
+                                            <div className="eo3-chrome-comment-box">
+                                                <div className="eo3-chrome-comment-header">
+                                                    <span className="eo3-chrome-glyph-row">
+                                                        <ChromeGlyph width={4.2} />
+                                                        <ChromeGlyph width={1.4} />
+                                                    </span>
+                                                    <span className="eo3-chrome-select">
+                                                        <ChromeGlyph width={3.6} />
+                                                        <svg
+                                                            className="eo3-chrome-caret"
+                                                            viewBox="0 0 10 6"
+                                                            width="9"
+                                                            height="6"
+                                                        >
+                                                            <path
+                                                                d="M1 1.25 5 5 9 1.25"
+                                                                fill="none"
+                                                                stroke="currentColor"
+                                                                strokeWidth="1.4"
+                                                                strokeLinecap="round"
+                                                                strokeLinejoin="round"
+                                                            />
+                                                        </svg>
+                                                    </span>
+                                                </div>
+
+                                                <div className="eo3-chrome-footnote">
+                                                    <span className="eo3-chrome-glyph-row">
+                                                        <ChromeGlyph width={2.4} small />
+                                                        <ChromeGlyph width={1.9} small />
+                                                        <ChromeGlyph width={1.8} small />
+                                                        <ChromeGlyph width={3.0} small />
+                                                        <ChromeGlyph width={2.3} small />
+                                                    </span>
+                                                    <span className="eo3-chrome-help-badge">
+                                                        <span className="eo3-chrome-help-dot" />
+                                                    </span>
+                                                </div>
+
+                                                <div className="eo3-chrome-textarea" />
+
+                                                <div className="eo3-chrome-comment-footer">
+                                                    <span className="eo3-chrome-glyph-row">
+                                                        <ChromeGlyph width={2.0} small />
+                                                        <ChromeGlyph width={4.4} small />
+                                                        <ChromeGlyph width={1.7} small />
+                                                    </span>
+                                                    <span className="eo3-chrome-btn">
+                                                        <ChromeGlyph width={3.8} />
+                                                    </span>
+                                                </div>
+                                            </div>
                                         </div>
+                                        <div className="clear"></div>
                                     </div>
                                 </div>
                             </div>

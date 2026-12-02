@@ -5016,6 +5016,245 @@ IN REVIEW: this block is very old (2008), a bit wonky and has an unexpected effe
         padding-top: 2px;
     }
 
+    /* Decorative AO3 preview chrome: non-interactive, non-textual glyph framing. */
+    .eo3-chrome-inert {
+        pointer-events: none;
+        user-select: none;
+        cursor: default;
+
+        .eo3-chrome-brand {
+            display: inline-block;
+            color: $eo3-accent;
+            font-size: 1.714em;
+            line-height: 1.75em;
+        }
+
+        .eo3-chrome-glyph {
+            display: inline-block;
+            height: 0.56em;
+            border-radius: 999px;
+            background: currentColor;
+            opacity: 0.38;
+            vertical-align: middle;
+
+            &.is-small {
+                height: 0.46em;
+                opacity: 0.34;
+            }
+
+            &.is-muted {
+                opacity: 0.22;
+            }
+
+            &.is-accent {
+                background: $eo3-accent;
+                opacity: 0.65;
+            }
+        }
+
+        .eo3-chrome-glyph-row {
+            display: inline-flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.45em 0.38em;
+        }
+
+        .eo3-chrome-user-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35em;
+            padding: 0.4em 0.65em;
+            line-height: 1.286;
+            color: #2a2a2a;
+        }
+
+        .eo3-chrome-avatar {
+            float: right;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 1.786em;
+            height: 1.786em;
+            margin: 0.429em 0.25em 0 0;
+            border-radius: 0.2em;
+            background: #e6e2f0;
+            color: $eo3-accent;
+            opacity: 0.75;
+
+            svg {
+                display: block;
+            }
+        }
+
+        .eo3-chrome-primary-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35em;
+            padding: 0.5em 0.75em;
+            min-height: 1.286em;
+            line-height: 1.286;
+            color: #fff;
+
+            .eo3-chrome-glyph {
+                opacity: 0.78;
+            }
+        }
+
+        .eo3-chrome-search {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4em;
+            padding: 0.2857em 0.35em;
+        }
+
+        .eo3-chrome-search-input {
+            display: inline-flex;
+            align-items: center;
+            width: 11em;
+            height: 1.55em;
+            padding: 0 0.6em;
+            border-radius: 1em;
+            background: #fff;
+            border: 1px solid #bbb;
+            box-shadow: inset 0 1px 2px #ccc;
+            color: #2a2a2a;
+        }
+
+        .eo3-chrome-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.32em 0.75em;
+            min-height: 1.286em;
+            color: #444;
+            background: #eee;
+            background-image: linear-gradient(#fff 2%, #ddd 95%, #bbb 100%);
+            border: 1px solid #bbb;
+            border-bottom-color: #aaa;
+            border-radius: 0.25em;
+            box-shadow: none;
+        }
+
+        .eo3-chrome-search-btn {
+            padding: 0.22em 0.65em;
+            min-height: 1.15em;
+            border: none;
+            border-radius: 1em;
+        }
+
+        .eo3-chrome-kudos {
+            display: flex;
+            align-items: center;
+            gap: 0.85em;
+            padding: 0.65em 0.75em;
+            margin: 1.75em 0;
+            min-height: 2.5em;
+        }
+
+        .eo3-chrome-kudos-mark {
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.35em;
+            height: 2.35em;
+            border-radius: 50%;
+            background: #efeaf8;
+            color: $eo3-accent;
+            opacity: 0.85;
+
+            svg {
+                display: block;
+            }
+        }
+
+        .eo3-chrome-comment-box {
+            display: block;
+            background: #ddd;
+            border: 2px solid #f3efec;
+            margin: 0;
+            padding: 0.85em 1em;
+            box-shadow: inset 1px 0 5px #999;
+        }
+
+        .eo3-chrome-comment-header {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.55em;
+            margin-bottom: 0.6em;
+        }
+
+        .eo3-chrome-select {
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75em;
+            min-width: 8.5em;
+            padding: 0.28em 0.55em;
+            background: #fff;
+            border: 1px solid #bbb;
+            border-radius: 0.2em;
+            color: #2a2a2a;
+        }
+
+        .eo3-chrome-caret {
+            display: block;
+            opacity: 0.45;
+            flex-shrink: 0;
+        }
+
+        .eo3-chrome-footnote {
+            display: flex;
+            align-items: center;
+            gap: 0.5em;
+            margin-bottom: 0.65em;
+        }
+
+        .eo3-chrome-help-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 1.15em;
+            height: 1.15em;
+            border-radius: 50%;
+            background: #d9d4e8;
+            border: 1px solid #9c92bc;
+        }
+
+        .eo3-chrome-help-dot {
+            display: block;
+            width: 0.32em;
+            height: 0.32em;
+            border-radius: 50%;
+            background: #57498e;
+            opacity: 0.75;
+        }
+
+        .eo3-chrome-textarea {
+            width: 100%;
+            min-height: 10em;
+            background: #fff;
+            border: 1px solid #bbb;
+            box-shadow: inset 0 1px 2px #ccc;
+            box-sizing: border-box;
+        }
+
+        .eo3-chrome-comment-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75em;
+            margin-top: 0.65em;
+        }
+    }
+
+    /* Non-navigable chapter heading prefix keeps AO3's `<a>` hook for Work Skins without hover. */
+    .chapter.preface .title > a.eo3-chrome-dead-link {
+        pointer-events: none;
+        cursor: default;
+    }
+
     /* Titles and byline edited in place: the hidden copy sizes the field to its text. */
     .eo3-preface-field {
         display: inline-grid;

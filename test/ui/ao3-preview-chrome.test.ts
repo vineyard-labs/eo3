@@ -83,4 +83,35 @@ describe('AO3 preview chrome', () => {
         render();
         expect(panelButton()).toBeUndefined();
     });
+
+    it('renders the decorative AO3 chrome as inert non-textual glyphs with no interactive controls', () => {
+        render();
+        const header = container.querySelector('#header');
+        const kudos = container.querySelector('#kudos');
+        const comment = container.querySelector('#add_comment_placeholder');
+
+        expect(header).not.toBeNull();
+        expect(kudos).not.toBeNull();
+        expect(comment).not.toBeNull();
+
+        for (const region of [header!, kudos!, comment!]) {
+            expect(region.classList.contains('eo3-chrome-inert')).toBe(true);
+            expect(region.getAttribute('aria-hidden')).toBe('true');
+            expect(
+                region.querySelectorAll(
+                    'a, button, input, select, textarea, form, .dropdown, .dropdown-menu'
+                )
+            ).toHaveLength(0);
+            expect(region.querySelectorAll('.eo3-chrome-glyph').length).toBeGreaterThan(0);
+        }
+
+        // Header keeps fanf.ink brand text as a plain span; no AO3 copy or links remain.
+        expect(header!.textContent).toBe('fanf.ink');
+        expect(kudos!.textContent).toBe('');
+        expect(comment!.textContent).toBe('');
+        expect(container.innerHTML).not.toContain('archiveofourown.org');
+        expect(container.textContent).not.toMatch(
+            /Archive of Our Own|Fandoms|Browse|Hi, User!|Log Out|kudos|Post Comment|characters left/i
+        );
+    });
 });
