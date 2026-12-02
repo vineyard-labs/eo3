@@ -136,6 +136,12 @@ const STARTERS: Record<CssPieceKind, Omit<DraftStyle, 'author' | 'pack'>> = {
     },
 };
 
+const KIND_HINTS: Record<CssPieceKind, string> = {
+    inline: 'Wraps a word or phrase inside a paragraph (or uses an inline template).',
+    block: 'Wraps one or more paragraphs inside a styled container.',
+    template: 'Inserts a custom HTML snippet with optional fill-in fields.',
+};
+
 function blankDraft(kind: CssPieceKind = 'inline'): DraftStyle {
     return {
         ...STARTERS[kind],
@@ -249,7 +255,7 @@ export function StyleLibraryModal({
                 <div className="i-modal-shell">
                     <header className="i-modal-header">
                         <div className="i-modal-title-group">
-                            <h2>Custom styles &amp; packs</h2>
+                            <h2>Styles &amp; packs</h2>
                             <div
                                 className="i-modal-tabs"
                                 role="tablist"
@@ -280,8 +286,10 @@ export function StyleLibraryModal({
                                     className={tab === 'library' ? 'is-active' : ''}
                                     onClick={() => setTab('library')}
                                 >
-                                    Library &amp; export
-                                    {entries.length ? ` (${entries.length})` : ''}
+                                    <span>Library &amp; export</span>
+                                    {entries.length ? (
+                                        <span className="i-tab-count">{entries.length}</span>
+                                    ) : null}
                                 </button>
                             </div>
                         </div>
@@ -399,9 +407,8 @@ function ImportPackTab({ onImported }: { onImported: () => void }) {
     return (
         <div className="i-tab-import">
             <p className="i-tab-intro">
-                Import a shared <code>.eo3styles.json</code> file from a designer or friend. Each
-                style is added to your <strong>✦ Styles</strong> menu with its own preview, name,
-                and description — no coding required.
+                Import a shared <code>.eo3styles.json</code> file. Each style is added to your{' '}
+                <strong>✦ Styles</strong> menu with its own live preview, name, and description.
             </p>
 
             <div
@@ -417,8 +424,21 @@ function ImportPackTab({ onImported }: { onImported: () => void }) {
                     void handleFile(e.dataTransfer.files?.[0]);
                 }}
             >
+                <span className="i-dropzone-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="24" height="24">
+                        <path
+                            d="M12 15V4m0 0-4 4m4-4 4 4M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.8"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                        />
+                    </svg>
+                </span>
                 <p>
-                    Drop a <code>.eo3styles.json</code> file here, or choose one from your device.
+                    Drop a <code>.eo3styles.json</code> pack here, or choose a file from your
+                    device.
                 </p>
                 <button
                     type="button"
@@ -444,7 +464,7 @@ function ImportPackTab({ onImported }: { onImported: () => void }) {
                 <summary>Or paste style pack JSON</summary>
                 <div className="i-paste-box">
                     <textarea
-                        rows={6}
+                        rows={5}
                         placeholder='{"eo3": "styles", "version": 1, "title": "My Pack", "styles": [...]}'
                         aria-label="Paste style pack JSON"
                         value={pastedJson}
@@ -477,17 +497,19 @@ function ImportPackTab({ onImported }: { onImported: () => void }) {
             {pendingPack ? (
                 <div className="i-import-preview">
                     <div className="i-pack-header">
-                        <div>
+                        <div className="i-pack-header-top">
                             <h3>{pendingPack.title}</h3>
-                            <p className="i-pack-meta">
+                            <span className="i-kind-pill is-accent">
                                 {pendingPack.styles.length}{' '}
                                 {pendingPack.styles.length === 1 ? 'style' : 'styles'}
-                                {pendingPack.author ? ` · by ${pendingPack.author}` : ''}
-                            </p>
-                            {pendingPack.description ? (
-                                <p className="i-pack-desc">{pendingPack.description}</p>
+                            </span>
+                            {pendingPack.author ? (
+                                <span className="i-pack-author">by {pendingPack.author}</span>
                             ) : null}
                         </div>
+                        {pendingPack.description ? (
+                            <p className="i-pack-desc">{pendingPack.description}</p>
+                        ) : null}
                     </div>
 
                     <div className="i-import-list">
@@ -504,6 +526,26 @@ function ImportPackTab({ onImported }: { onImported: () => void }) {
                                                 <span className="i-kind-pill">
                                                     {kindLabel(style.kind)}
                                                 </span>
+                                                {style.fields?.length ? (
+                                                    <span className="i-kind-pill">
+                                                        {style.fields.length}{' '}
+                                                        {style.fields.length === 1
+                                                            ? 'field'
+                                                            : 'fields'}
+                                                    </span>
+                                                ) : null}
+                                                {warnings.length === 0 ? (
+                                                    <span className="i-status-dot is-ok">
+                                                        AO3 ready
+                                                    </span>
+                                                ) : (
+                                                    <span className="i-status-dot is-warn">
+                                                        {warnings.length}{' '}
+                                                        {warnings.length === 1
+                                                            ? 'warning'
+                                                            : 'warnings'}
+                                                    </span>
+                                                )}
                                             </div>
                                             {style.description ? (
                                                 <p className="i-style-card-desc">
@@ -635,7 +677,8 @@ function CreateStyleTab({
     };
 
     /** Template HTML counts for templates, and makes an inline style an inline template. */
-    const usesTemplate = draft.kind === 'template' || (draft.kind === 'inline' && !!draft.templateHtml.trim());
+    const usesTemplate =
+        draft.kind === 'template' || (draft.kind === 'inline' && !!draft.templateHtml.trim());
 
     const previewPiece = useMemo(
         () => ({
@@ -736,187 +779,205 @@ function CreateStyleTab({
         <form className="i-tab-create" onSubmit={handleSave}>
             <div className="i-create-grid">
                 <div className="i-create-form">
-                    <div className="i-field-group">
-                        <span className="i-label-text">Style type</span>
-                        <div className="i-kind-toggle" role="group" aria-label="Style type">
-                            {(['inline', 'block', 'template'] as const).map((k) => (
-                                <button
-                                    key={k}
-                                    type="button"
-                                    className={draft.kind === k ? 'is-active' : ''}
-                                    onClick={() => switchKind(k)}
-                                >
-                                    {k === 'inline'
-                                        ? 'Inline style'
-                                        : k === 'block'
-                                        ? 'Block wrapper'
-                                        : 'HTML template'}
-                                </button>
-                            ))}
+                    <section className="i-form-section">
+                        <h3 className="i-section-title">Basics</h3>
+
+                        <div className="i-field-group">
+                            <div className="i-kind-toggle" role="group" aria-label="Style type">
+                                {(['inline', 'block', 'template'] as const).map((k) => (
+                                    <button
+                                        key={k}
+                                        type="button"
+                                        className={draft.kind === k ? 'is-active' : ''}
+                                        onClick={() => switchKind(k)}
+                                    >
+                                        {k === 'inline'
+                                            ? 'Inline style'
+                                            : k === 'block'
+                                            ? 'Block wrapper'
+                                            : 'HTML template'}
+                                    </button>
+                                ))}
+                            </div>
+                            <p className="i-kind-hint">{KIND_HINTS[draft.kind]}</p>
                         </div>
-                    </div>
 
-                    <div className="i-two-col">
+                        <div className="i-two-col">
+                            <label className="i-field">
+                                <span>Name</span>
+                                <input
+                                    type="text"
+                                    required
+                                    placeholder="e.g. Parchment letter"
+                                    value={draft.label}
+                                    onChange={(e) => {
+                                        const nextLabel = e.target.value;
+                                        setDraft((prev) => ({
+                                            ...prev,
+                                            label: nextLabel,
+                                            ...(classTouched
+                                                ? {}
+                                                : { className: slugifyClassName(nextLabel) }),
+                                        }));
+                                        setError('');
+                                        setStatus('');
+                                    }}
+                                />
+                            </label>
+
+                            <label className="i-field">
+                                <span>CSS class</span>
+                                <input
+                                    type="text"
+                                    className="i-mono-input"
+                                    required={draft.kind !== 'template'}
+                                    placeholder="e.g. fx-parchment"
+                                    value={draft.className}
+                                    onChange={(e) => {
+                                        setClassTouched(true);
+                                        update('className', e.target.value);
+                                    }}
+                                />
+                            </label>
+                        </div>
+
                         <label className="i-field">
-                            <span>Name</span>
+                            <span>Description</span>
                             <input
                                 type="text"
-                                required
-                                placeholder="e.g. Parchment letter"
-                                value={draft.label}
-                                onChange={(e) => {
-                                    const nextLabel = e.target.value;
-                                    setDraft((prev) => ({
-                                        ...prev,
-                                        label: nextLabel,
-                                        ...(classTouched
-                                            ? {}
-                                            : { className: slugifyClassName(nextLabel) }),
-                                    }));
-                                    setError('');
-                                    setStatus('');
-                                }}
+                                placeholder="Short explanation shown in ✦ Styles"
+                                value={draft.description}
+                                onChange={(e) => update('description', e.target.value)}
                             />
                         </label>
 
-                        <label className="i-field">
-                            <span>CSS class</span>
-                            <input
-                                type="text"
-                                required={draft.kind !== 'template'}
-                                placeholder="e.g. fx-parchment"
-                                value={draft.className}
-                                onChange={(e) => {
-                                    setClassTouched(true);
-                                    update('className', e.target.value);
-                                }}
-                            />
-                        </label>
-                    </div>
+                        <div className="i-three-col">
+                            <label className="i-field">
+                                <span>Preview text</span>
+                                <input
+                                    type="text"
+                                    placeholder="Sample"
+                                    value={draft.previewSample}
+                                    onChange={(e) => update('previewSample', e.target.value)}
+                                />
+                            </label>
+                            <label className="i-field">
+                                <span>Pack name</span>
+                                <input
+                                    type="text"
+                                    placeholder="Optional · e.g. Sci-Fi HUD"
+                                    value={draft.pack}
+                                    onChange={(e) => update('pack', e.target.value)}
+                                />
+                            </label>
+                            <label className="i-field">
+                                <span>Author</span>
+                                <input
+                                    type="text"
+                                    placeholder="Optional · your handle"
+                                    value={draft.author}
+                                    onChange={(e) => update('author', e.target.value)}
+                                />
+                            </label>
+                        </div>
+                    </section>
 
-                    <label className="i-field">
-                        <span>Description</span>
-                        <input
-                            type="text"
-                            placeholder="Short explanation shown in ✦ Styles"
-                            value={draft.description}
-                            onChange={(e) => update('description', e.target.value)}
-                        />
-                    </label>
+                    <section className="i-form-section">
+                        <h3 className="i-section-title">
+                            {draft.kind === 'block' ? 'Work Skin CSS' : 'CSS & template'}
+                        </h3>
 
-                    <div className="i-three-col">
-                        <label className="i-field">
-                            <span>Preview text</span>
-                            <input
-                                type="text"
-                                placeholder="Sample"
-                                value={draft.previewSample}
-                                onChange={(e) => update('previewSample', e.target.value)}
-                            />
-                        </label>
-                        <label className="i-field">
-                            <span>Author (optional)</span>
-                            <input
-                                type="text"
-                                placeholder="Your handle"
-                                value={draft.author}
-                                onChange={(e) => update('author', e.target.value)}
-                            />
-                        </label>
-                        <label className="i-field">
-                            <span>Pack name (optional)</span>
-                            <input
-                                type="text"
-                                placeholder="e.g. Sci-Fi HUD"
-                                value={draft.pack}
-                                onChange={(e) => update('pack', e.target.value)}
-                            />
-                        </label>
-                    </div>
-
-                    <label className="i-field">
-                        <span>
-                            Work Skin CSS <em className="i-field-hint">(no #workskin needed)</em>
-                        </span>
-                        <textarea
-                            className="i-code-input"
-                            rows={7}
-                            spellCheck={false}
-                            placeholder={`.${draft.className || 'my-style'} {\n  ...\n}`}
-                            value={draft.css}
-                            onChange={(e) => update('css', e.target.value)}
-                        />
-                    </label>
-
-                    {draft.kind !== 'block' ? (
                         <label className="i-field">
                             <span>
-                                {draft.kind === 'template'
-                                    ? 'Template HTML'
-                                    : 'Inline template HTML (optional)'}{' '}
-                                <em className="i-field-hint">
-                                    {draft.kind === 'template'
-                                        ? '(see Template syntax below)'
-                                        : '(makes this an inline template: inserted as one piece writers can edit again, like Translate on hover)'}
-                                </em>
+                                Work Skin CSS{' '}
+                                <em className="i-field-hint">(no #workskin needed)</em>
                             </span>
                             <textarea
                                 className="i-code-input"
-                                rows={draft.kind === 'template' ? 5 : 3}
+                                rows={6}
                                 spellCheck={false}
-                                placeholder={
-                                    draft.kind === 'template'
-                                        ? '<div class="my-card"><p>{{selection|Write here…}}</p></div>'
-                                        : `<span class="${draft.className || 'my-style'}">{{selection}}<span class="${draft.className || 'my-style'}-note">{{note}}</span></span>`
-                                }
-                                value={draft.templateHtml}
-                                onChange={(e) => update('templateHtml', e.target.value)}
+                                placeholder={`.${draft.className || 'my-style'} {\n  ...\n}`}
+                                value={draft.css}
+                                onChange={(e) => update('css', e.target.value)}
                             />
                         </label>
-                    ) : null}
 
-                    {usesTemplate ? (
-                        <StyleFieldsEditor
-                            fields={draft.fields}
-                            inline={draft.kind === 'inline'}
-                            onChange={(fields) => update('fields', fields)}
-                        />
-                    ) : null}
+                        {draft.kind !== 'block' ? (
+                            <label className="i-field">
+                                <span>
+                                    {draft.kind === 'template'
+                                        ? 'Template HTML'
+                                        : 'Inline template HTML (optional)'}{' '}
+                                    <em className="i-field-hint">
+                                        {draft.kind === 'template'
+                                            ? '(uses {{selection}} and field keys)'
+                                            : '(inserts as one editable piece, like Translate on hover)'}
+                                    </em>
+                                </span>
+                                <textarea
+                                    className="i-code-input"
+                                    rows={draft.kind === 'template' ? 5 : 3}
+                                    spellCheck={false}
+                                    placeholder={
+                                        draft.kind === 'template'
+                                            ? '<div class="my-card"><p>{{selection|Write here…}}</p></div>'
+                                            : `<span class="${
+                                                  draft.className || 'my-style'
+                                              }">{{selection}}<span class="${
+                                                  draft.className || 'my-style'
+                                              }-note">{{note}}</span></span>`
+                                    }
+                                    value={draft.templateHtml}
+                                    onChange={(e) => update('templateHtml', e.target.value)}
+                                />
+                            </label>
+                        ) : null}
 
-                    {draft.kind !== 'block' ? <TemplateSyntaxHelp /> : null}
+                        {usesTemplate ? (
+                            <StyleFieldsEditor
+                                fields={draft.fields}
+                                inline={draft.kind === 'inline'}
+                                onChange={(fields) => update('fields', fields)}
+                            />
+                        ) : null}
+
+                        {draft.kind !== 'block' ? <TemplateSyntaxHelp /> : null}
+                    </section>
 
                     <details className="i-advanced-details">
                         <summary>Custom swatch preview (optional)</summary>
                         <div className="i-advanced-body">
-                            <label className="i-field">
-                                <span>Swatch HTML override</span>
-                                <textarea
-                                    className="i-code-input"
-                                    rows={2}
-                                    spellCheck={false}
-                                    placeholder="Leave blank to auto-render from your CSS"
-                                    value={draft.previewHtml}
-                                    onChange={(e) => update('previewHtml', e.target.value)}
-                                />
-                            </label>
-                            <label className="i-field">
-                                <span>Swatch CSS override</span>
-                                <textarea
-                                    className="i-code-input"
-                                    rows={2}
-                                    spellCheck={false}
-                                    placeholder="Optional rules applied only inside the small swatch"
-                                    value={draft.previewCss}
-                                    onChange={(e) => update('previewCss', e.target.value)}
-                                />
-                            </label>
+                            <div className="i-two-col">
+                                <label className="i-field">
+                                    <span>Swatch HTML override</span>
+                                    <textarea
+                                        className="i-code-input"
+                                        rows={2}
+                                        spellCheck={false}
+                                        placeholder="Leave blank to auto-render"
+                                        value={draft.previewHtml}
+                                        onChange={(e) => update('previewHtml', e.target.value)}
+                                    />
+                                </label>
+                                <label className="i-field">
+                                    <span>Swatch CSS override</span>
+                                    <textarea
+                                        className="i-code-input"
+                                        rows={2}
+                                        spellCheck={false}
+                                        placeholder="Rules applied only inside the swatch"
+                                        value={draft.previewCss}
+                                        onChange={(e) => update('previewCss', e.target.value)}
+                                    />
+                                </label>
+                            </div>
                         </div>
                     </details>
                 </div>
 
                 <aside className="i-create-preview" aria-label="Live preview">
                     <div className="i-preview-section">
-                        <h4>How it looks in ✦ Styles</h4>
+                        <h4>In ✦ Styles menu</h4>
                         <div className="i-menu-row-preview">
                             <StyleSwatch piece={previewPiece} mode="compact" />
                             <div className="i-menu-row-meta">
@@ -1035,12 +1096,12 @@ function LibraryExportTab({
         });
     }, [entries]);
 
-    const packs = useMemo(() => {
-        const names = new Set<string>();
+    const packCounts = useMemo(() => {
+        const counts = new Map<string, number>();
         for (const e of entries) {
-            if (e.pack) names.add(e.pack);
+            if (e.pack) counts.set(e.pack, (counts.get(e.pack) ?? 0) + 1);
         }
-        return [...names];
+        return [...counts.entries()];
     }, [entries]);
 
     const query = filter.trim().toLowerCase();
@@ -1102,128 +1163,162 @@ function LibraryExportTab({
 
     if (!entries.length) {
         return (
-            <div className="i-library-empty">
-                <p>You don’t have any custom styles saved in this browser yet.</p>
-                <div className="i-row-actions">
-                    <button type="button" className="i-btn is-primary" onClick={onGoImport}>
-                        Import a style pack
-                    </button>
-                    <button type="button" className="i-btn" onClick={onGoCreate}>
-                        Create a style
-                    </button>
+            <div className="i-tab-library">
+                <div className="i-library-empty">
+                    <p>You don’t have any custom styles saved in this browser yet.</p>
+                    <div className="i-row-actions">
+                        <button type="button" className="i-btn is-primary" onClick={onGoImport}>
+                            Import a style pack
+                        </button>
+                        <button type="button" className="i-btn" onClick={onGoCreate}>
+                            Create a style
+                        </button>
+                    </div>
                 </div>
-                <BuiltInStyles onDuplicate={onDuplicate} />
+                <BuiltInStyles onDuplicate={onDuplicate} defaultOpen />
             </div>
         );
     }
 
     return (
         <div className="i-tab-library">
-            <div className="i-library-controls">
-                <input
-                    type="search"
-                    placeholder="Filter saved styles…"
-                    aria-label="Filter saved custom styles"
-                    value={filter}
-                    onChange={(e) => setFilter(e.target.value)}
-                />
-                <div className="i-select-links">
-                    <button
-                        type="button"
-                        onClick={() => setSelectedIds(new Set(entries.map((e) => e.id)))}
-                    >
-                        Select all
-                    </button>
-                    <button type="button" onClick={() => setSelectedIds(new Set())}>
-                        None
-                    </button>
-                    {packs.map((packName) => (
+            <section className="i-form-section">
+                <div className="i-section-head">
+                    <div className="i-section-title-row">
+                        <h3 className="i-section-title">Saved styles</h3>
+                        <span className="i-section-meta">
+                            {selectedEntries.length} of {entries.length} selected
+                        </span>
+                    </div>
+                    <div className="i-select-links">
                         <button
-                            key={packName}
                             type="button"
-                            className="i-pack-chip"
-                            title={`Select all styles from “${packName}”`}
-                            onClick={() => {
-                                setSelectedIds(
-                                    new Set(
-                                        entries.filter((e) => e.pack === packName).map((e) => e.id)
-                                    )
-                                );
-                                if (!packTitle.trim()) setPackTitle(packName);
-                            }}
+                            onClick={() => setSelectedIds(new Set(entries.map((e) => e.id)))}
                         >
-                            {packName}
+                            Select all
                         </button>
-                    ))}
+                        <button type="button" onClick={() => setSelectedIds(new Set())}>
+                            None
+                        </button>
+                        {packCounts.map(([packName, count]) => {
+                            const packIds = entries
+                                .filter((e) => e.pack === packName)
+                                .map((e) => e.id);
+                            const allPackSelected =
+                                packIds.length > 0 &&
+                                packIds.every((id) => selectedIds.has(id)) &&
+                                selectedIds.size === packIds.length;
+                            return (
+                                <button
+                                    key={packName}
+                                    type="button"
+                                    className={
+                                        'i-pack-chip' + (allPackSelected ? ' is-selected' : '')
+                                    }
+                                    title={`Select all styles from “${packName}”`}
+                                    onClick={() => {
+                                        setSelectedIds(new Set(packIds));
+                                        if (!packTitle.trim()) setPackTitle(packName);
+                                    }}
+                                >
+                                    {packName} <span className="i-chip-count">{count}</span>
+                                </button>
+                            );
+                        })}
+                    </div>
                 </div>
-            </div>
 
-            <div className="i-library-list">
-                {visibleEntries.map((entry) => {
-                    const checked = selectedIds.has(entry.id);
-                    const credit = [
-                        entry.pack,
-                        entry.style.author ?? entry.author
-                            ? `by ${entry.style.author ?? entry.author}`
-                            : '',
-                    ]
-                        .filter(Boolean)
-                        .join(' · ');
-                    return (
-                        <div key={entry.id} className="i-style-card">
-                            <div className="i-style-card-main">
-                                <Checkbox
-                                    checked={checked}
-                                    aria-label={`Select ${entry.style.label} for export`}
-                                    onChange={() => toggleId(entry.id)}
-                                />
-                                <StyleSwatch piece={entry.style} mode="compact" />
-                                <div className="i-style-card-info">
-                                    <div className="i-style-card-title">
-                                        <strong>{entry.style.label}</strong>
-                                        <span className="i-kind-pill">
-                                            {kindLabel(entry.style.kind)}
-                                        </span>
-                                    </div>
-                                    {entry.style.description ? (
-                                        <p className="i-style-card-desc">
-                                            {entry.style.description}
+                <div className="i-library-controls">
+                    <input
+                        type="search"
+                        placeholder="Filter by name, class, pack, or author…"
+                        aria-label="Filter saved custom styles"
+                        value={filter}
+                        onChange={(e) => setFilter(e.target.value)}
+                    />
+                </div>
+
+                <div className="i-library-list">
+                    {visibleEntries.map((entry) => {
+                        const checked = selectedIds.has(entry.id);
+                        const author = entry.style.author ?? entry.author;
+                        return (
+                            <div
+                                key={entry.id}
+                                className={'i-style-card' + (checked ? ' is-selected' : '')}
+                            >
+                                <div className="i-style-card-main">
+                                    <Checkbox
+                                        checked={checked}
+                                        aria-label={`Select ${entry.style.label} for export`}
+                                        onChange={() => toggleId(entry.id)}
+                                    />
+                                    <StyleSwatch piece={entry.style} mode="compact" />
+                                    <div className="i-style-card-info">
+                                        <div className="i-style-card-title">
+                                            <strong>{entry.style.label}</strong>
+                                            <span className="i-kind-pill">
+                                                {kindLabel(entry.style.kind)}
+                                            </span>
+                                            {entry.style.fields?.length ? (
+                                                <span className="i-kind-pill">
+                                                    {entry.style.fields.length}{' '}
+                                                    {entry.style.fields.length === 1
+                                                        ? 'field'
+                                                        : 'fields'}
+                                                </span>
+                                            ) : null}
+                                            {entry.pack ? (
+                                                <span className="i-kind-pill is-accent">
+                                                    {entry.pack}
+                                                </span>
+                                            ) : null}
+                                        </div>
+                                        {entry.style.description ? (
+                                            <p className="i-style-card-desc">
+                                                {entry.style.description}
+                                            </p>
+                                        ) : null}
+                                        <p className="i-style-card-sub">
+                                            <code>.{entry.style.className}</code>
+                                            {author ? ` · by ${author}` : ''}
                                         </p>
-                                    ) : null}
-                                    <p className="i-style-card-sub">
-                                        <code>.{entry.style.className}</code>
-                                        {credit ? ` · ${credit}` : ''}
-                                    </p>
-                                </div>
-                                <div className="i-style-card-actions">
-                                    <button
-                                        type="button"
-                                        className="i-btn-sm"
-                                        onClick={() => onEdit(entry.id)}
-                                    >
-                                        Edit
-                                    </button>
-                                    <button
-                                        type="button"
-                                        className="i-btn-sm is-danger"
-                                        onClick={() => removeLibraryStyle(entry.id)}
-                                    >
-                                        Delete
-                                    </button>
+                                    </div>
+                                    <div className="i-style-card-actions">
+                                        <button
+                                            type="button"
+                                            className="i-btn-sm"
+                                            onClick={() => onEdit(entry.id)}
+                                        >
+                                            Edit
+                                        </button>
+                                        <button
+                                            type="button"
+                                            className="i-btn-sm is-danger"
+                                            onClick={() => removeLibraryStyle(entry.id)}
+                                        >
+                                            Delete
+                                        </button>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                    );
-                })}
-                {!visibleEntries.length ? (
-                    <p className="i-empty-filter">No saved styles match “{filter}”.</p>
-                ) : null}
-            </div>
+                        );
+                    })}
+                    {!visibleEntries.length ? (
+                        <p className="i-empty-filter">No saved styles match “{filter}”.</p>
+                    ) : null}
+                </div>
+            </section>
 
-            <BuiltInStyles onDuplicate={onDuplicate} />
-
-            <div className="i-export-panel">
-                <h4>Export pack ({selectedEntries.length} selected)</h4>
+            <section className="i-form-section i-export-panel">
+                <div className="i-section-head">
+                    <div className="i-section-title-row">
+                        <h4 className="i-section-title">Export pack</h4>
+                        <span className="i-kind-pill is-accent">
+                            {selectedEntries.length} selected
+                        </span>
+                    </div>
+                </div>
                 <div className="i-three-col">
                     <label className="i-field">
                         <span>Pack title</span>
@@ -1260,7 +1355,7 @@ function LibraryExportTab({
                     </p>
                 ) : null}
 
-                <div className="i-modal-footer">
+                <div className="i-export-actions">
                     <button
                         type="button"
                         className="i-btn"
@@ -1278,7 +1373,9 @@ function LibraryExportTab({
                         Download .eo3styles.json ({selectedEntries.length})
                     </button>
                 </div>
-            </div>
+            </section>
+
+            <BuiltInStyles onDuplicate={onDuplicate} />
         </div>
     );
 }
@@ -1301,169 +1398,233 @@ function StyleFieldsEditor({
         onChange(fields.map((f, j) => (j === i ? { ...f, ...changes } : f)));
     const keys = fields.map((f) => f.key);
     const hasSelectionField = keys.includes('selection');
+
+    const addField = () => {
+        let n = fields.length + 1;
+        while (keys.includes(`field${n}`)) n++;
+        onChange([...fields, { key: `field${n}`, label: `Field ${n}` }]);
+    };
+
     return (
-        <fieldset className="i-style-fields">
-            <legend>Fields writers fill in</legend>
-            <p className="i-field-hint">
-                Each field is asked for when the style is applied, and fills{' '}
-                <code>{'{{key}}'}</code> in the template (on/off fields work with{' '}
-                <code>{'{{#if key}}'}</code>).
-                {inline
-                    ? ' The selected text is asked for too; a field with the key “selection” sets its label.'
-                    : ''}
-            </p>
-            {fields.map((field, i) => {
-                const badKey =
-                    !FIELD_KEY_RE.test(field.key) || keys.indexOf(field.key) !== i;
-                return (
-                    <div className="i-style-field-row" key={i}>
-                        <label className="i-field">
-                            <span>Key</span>
-                            <input
-                                type="text"
-                                value={field.key}
-                                spellCheck={false}
-                                aria-invalid={badKey}
-                                onChange={(e) => set(i, { key: e.target.value.trim() })}
-                            />
-                        </label>
-                        <label className="i-field">
-                            <span>Label</span>
-                            <input
-                                type="text"
-                                value={field.label}
-                                placeholder={field.key}
-                                onChange={(e) => set(i, { label: e.target.value })}
-                            />
-                        </label>
-                        {field.key !== 'selection' ? (
-                            <label className="i-field">
-                                <span>Type</span>
-                                <select
-                                    value={field.type ?? 'text'}
-                                    onChange={(e) =>
-                                        set(i, {
-                                            type: e.target.value === 'toggle' ? 'toggle' : undefined,
-                                            default: undefined,
-                                            required: undefined,
-                                        })
-                                    }
-                                >
-                                    <option value="text">Text</option>
-                                    <option value="toggle">On/off</option>
-                                </select>
-                            </label>
-                        ) : null}
-                        {field.type === 'toggle' ? (
-                            <label className="i-check-row">
-                                <Checkbox
-                                    checked={field.default === true}
-                                    onChange={(checked) => set(i, { default: checked })}
-                                />
-                                <span>On by default</span>
-                            </label>
-                        ) : (
-                            <>
-                                {field.key !== 'selection' ? (
-                                    <label className="i-field">
-                                        <span>Default</span>
-                                        <input
-                                            type="text"
-                                            value={typeof field.default === 'string' ? field.default : ''}
-                                            onChange={(e) =>
-                                                set(i, { default: e.target.value || undefined })
-                                            }
-                                        />
-                                    </label>
-                                ) : null}
-                                <label className="i-field">
-                                    <span>Placeholder</span>
-                                    <input
-                                        type="text"
-                                        value={field.placeholder ?? ''}
-                                        onChange={(e) =>
-                                            set(i, { placeholder: e.target.value || undefined })
-                                        }
-                                    />
-                                </label>
-                                <label className="i-check-row">
-                                    <Checkbox
-                                        checked={!!field.required}
-                                        onChange={(checked) =>
-                                            set(i, { required: checked || undefined })
-                                        }
-                                    />
-                                    <span>Required</span>
-                                </label>
-                            </>
-                        )}
+        <div className="i-style-fields" role="group" aria-label="Fields writers fill in">
+            <div className="i-sf-header">
+                <div className="i-sf-title-group">
+                    <span className="i-sf-title">Fields writers fill in</span>
+                    {fields.length ? <span className="i-kind-pill">{fields.length}</span> : null}
+                </div>
+                <div className="i-sf-header-actions">
+                    {inline && !hasSelectionField ? (
                         <button
                             type="button"
-                            className="i-btn-sm is-danger"
-                            aria-label={`Remove field ${field.label || field.key}`}
-                            onClick={() => onChange(fields.filter((_, j) => j !== i))}
+                            className="i-btn-sm"
+                            onClick={() =>
+                                onChange([
+                                    { key: 'selection', label: 'Text', required: true },
+                                    ...fields,
+                                ])
+                            }
                         >
-                            Remove
+                            + Label selection
                         </button>
-                    </div>
-                );
-            })}
-            <div className="i-row-actions">
-                <button
-                    type="button"
-                    className="i-btn-sm"
-                    onClick={() => {
-                        let n = fields.length + 1;
-                        while (keys.includes(`field${n}`)) n++;
-                        onChange([...fields, { key: `field${n}`, label: `Field ${n}` }]);
-                    }}
-                >
-                    + Add field
-                </button>
-                {inline && !hasSelectionField ? (
-                    <button
-                        type="button"
-                        className="i-btn-sm"
-                        onClick={() =>
-                            onChange([
-                                { key: 'selection', label: 'Text', required: true },
-                                ...fields,
-                            ])
-                        }
-                    >
-                        + Label the selected text
+                    ) : null}
+                    <button type="button" className="i-btn-sm" onClick={addField}>
+                        + Add field
                     </button>
-                ) : null}
+                </div>
             </div>
-        </fieldset>
+
+            <p className="i-sf-hint">
+                Fills <code>{'{{key}}'}</code> in the template (or <code>{'{{#if key}}'}</code> for
+                on/off toggles).
+                {inline ? ' Use key “selection” to relabel the selected text.' : ''}
+            </p>
+
+            {fields.length ? (
+                <div className="i-sf-list">
+                    {fields.map((field, i) => {
+                        const badKey =
+                            !FIELD_KEY_RE.test(field.key) || keys.indexOf(field.key) !== i;
+                        const isSelection = field.key === 'selection';
+                        const isToggle = field.type === 'toggle';
+                        return (
+                            <div className="i-sf-row" key={i}>
+                                <div className="i-sf-main">
+                                    <span
+                                        className={'i-sf-key-wrap' + (badKey ? ' is-invalid' : '')}
+                                        title={
+                                            badKey
+                                                ? 'Unique key starting with a letter or underscore'
+                                                : `Template token {{${field.key || 'key'}}}`
+                                        }
+                                    >
+                                        <span className="i-sf-braces" aria-hidden="true">
+                                            {'{{'}
+                                        </span>
+                                        <input
+                                            type="text"
+                                            className="i-sf-key-input"
+                                            aria-label="Key"
+                                            value={field.key}
+                                            placeholder="key"
+                                            spellCheck={false}
+                                            aria-invalid={badKey}
+                                            onChange={(e) => set(i, { key: e.target.value.trim() })}
+                                        />
+                                        <span className="i-sf-braces" aria-hidden="true">
+                                            {'}}'}
+                                        </span>
+                                    </span>
+
+                                    <input
+                                        type="text"
+                                        className="i-sf-input i-sf-label-input"
+                                        aria-label="Label"
+                                        value={field.label}
+                                        placeholder={field.key || 'Field label'}
+                                        onChange={(e) => set(i, { label: e.target.value })}
+                                    />
+
+                                    {isSelection ? (
+                                        <input
+                                            type="text"
+                                            className="i-sf-input i-sf-inline-placeholder"
+                                            aria-label="Placeholder"
+                                            value={field.placeholder ?? ''}
+                                            placeholder="Placeholder…"
+                                            onChange={(e) =>
+                                                set(i, {
+                                                    placeholder: e.target.value || undefined,
+                                                })
+                                            }
+                                        />
+                                    ) : (
+                                        <select
+                                            className="i-sf-select"
+                                            aria-label="Type"
+                                            value={field.type ?? 'text'}
+                                            onChange={(e) =>
+                                                set(i, {
+                                                    type:
+                                                        e.target.value === 'toggle'
+                                                            ? 'toggle'
+                                                            : undefined,
+                                                    default: undefined,
+                                                    required: undefined,
+                                                })
+                                            }
+                                        >
+                                            <option value="text">Text</option>
+                                            <option value="toggle">On/off</option>
+                                        </select>
+                                    )}
+
+                                    {isToggle ? (
+                                        <label
+                                            className="i-sf-check"
+                                            title="Switched on by default"
+                                        >
+                                            <Checkbox
+                                                checked={field.default === true}
+                                                onChange={(checked) => set(i, { default: checked })}
+                                            />
+                                            <span>On</span>
+                                        </label>
+                                    ) : (
+                                        <label
+                                            className="i-sf-check"
+                                            title="Writer must fill this in"
+                                        >
+                                            <Checkbox
+                                                checked={!!field.required}
+                                                onChange={(checked) =>
+                                                    set(i, { required: checked || undefined })
+                                                }
+                                            />
+                                            <span>Req</span>
+                                        </label>
+                                    )}
+
+                                    <button
+                                        type="button"
+                                        className="i-sf-remove"
+                                        title={`Remove ${field.label || field.key}`}
+                                        aria-label={`Remove field ${field.label || field.key}`}
+                                        onClick={() => onChange(fields.filter((_, j) => j !== i))}
+                                    >
+                                        ×
+                                    </button>
+                                </div>
+
+                                {!isToggle && !isSelection ? (
+                                    <div className="i-sf-extras">
+                                        <label className="i-sf-mini-field">
+                                            <span>Default</span>
+                                            <input
+                                                type="text"
+                                                value={
+                                                    typeof field.default === 'string'
+                                                        ? field.default
+                                                        : ''
+                                                }
+                                                placeholder="optional"
+                                                onChange={(e) =>
+                                                    set(i, {
+                                                        default: e.target.value || undefined,
+                                                    })
+                                                }
+                                            />
+                                        </label>
+                                        <label className="i-sf-mini-field">
+                                            <span>Hint</span>
+                                            <input
+                                                type="text"
+                                                aria-label="Placeholder"
+                                                value={field.placeholder ?? ''}
+                                                placeholder="placeholder text"
+                                                onChange={(e) =>
+                                                    set(i, {
+                                                        placeholder: e.target.value || undefined,
+                                                    })
+                                                }
+                                            />
+                                        </label>
+                                    </div>
+                                ) : null}
+                            </div>
+                        );
+                    })}
+                </div>
+            ) : (
+                <p className="i-sf-empty">No fill-in fields yet.</p>
+            )}
+        </div>
     );
 }
 
 const SYNTAX: [string, string][] = [
-    ['{{selection}}', 'The selected text (lines joined with line breaks).'],
-    ['{{selection|Starter text}}', 'Starter text when nothing is selected.'],
-    ['<p>{{selection}}</p>', 'One such paragraph per selected line.'],
-    ['{{key}}  {{key|Default}}', 'A field’s value.'],
-    ['{{#if key}}…{{else}}…{{/if}}', 'Shown when a field is filled in or switched on. {{#if !key}} for the opposite.'],
-    ['{{#lines|Line one\nLine two}}…{{/lines}}', 'Repeated for each selected line (or each starter line).'],
-    ['{{line}}  {{index}}', 'Inside {{#lines}}: the whole line; its number (1, 2, …).'],
-    ['{{speaker}}  {{text}}', 'Inside {{#lines}}: for “Name: message” lines, the name and the message.'],
-    ['{{alt:in|out}}', 'Inside {{#lines}}: cycles through the options, by speaker when every line names one.'],
+    ['{{selection}}', 'Selected text (lines joined with line breaks).'],
+    ['{{selection|Starter}}', 'Starter text when nothing is selected.'],
+    ['<p>{{selection}}</p>', 'One paragraph per selected line.'],
+    ['{{key}}  {{key|Default}}', 'A field’s value (with optional fallback).'],
+    ['{{#if key}}…{{else}}…{{/if}}', 'Conditional block; use {{#if !key}} for the inverse.'],
+    ['{{#lines|A\\nB}}…{{/lines}}', 'Repeats per selected (or starter) line.'],
+    ['{{line}}  {{index}}', 'Inside {{#lines}}: full line and 1-based line number.'],
+    ['{{speaker}}  {{text}}', 'Inside {{#lines}}: splits “Name: message” lines.'],
+    ['{{alt:in|out}}', 'Inside {{#lines}}: cycles options (by speaker if named).'],
     ['{{#if many-speakers}}', 'Inside {{#lines}}: also speaker, first, last.'],
 ];
 
 function TemplateSyntaxHelp() {
     return (
         <details className="i-advanced-details i-syntax-help">
-            <summary>Template syntax</summary>
+            <summary>Template syntax reference</summary>
             <div className="i-advanced-body">
                 <p className="i-field-hint">
-                    Tags can sit anywhere, even inside attributes like{' '}
-                    <code>{'class="{{alt:in|out}}"'}</code>. Values are escaped, and the result is
-                    cleaned with AO3’s HTML rules. Every built-in style is made this way: copy one
-                    under Library to see how.
+                    Tags work anywhere, including attributes like{' '}
+                    <code>{'class="{{alt:in|out}}"'}</code>. Values are escaped and cleaned with
+                    AO3’s HTML rules.
                 </p>
-                <dl>
+                <dl className="i-syntax-grid">
                     {SYNTAX.map(([tag, meaning]) => (
                         <div key={tag}>
                             <dt>
@@ -1479,44 +1640,68 @@ function TemplateSyntaxHelp() {
 }
 
 /** The built-in styles, each a starting point for your own. */
-function BuiltInStyles({ onDuplicate }: { onDuplicate: (piece: CssPiece) => void }) {
+function BuiltInStyles({
+    onDuplicate,
+    defaultOpen = false,
+}: {
+    onDuplicate: (piece: CssPiece) => void;
+    defaultOpen?: boolean;
+}) {
+    const [kindFilter, setKindFilter] = useState<'all' | CssPieceKind>('all');
+    const items =
+        kindFilter === 'all' ? CSS_PIECES : CSS_PIECES.filter((p) => p.kind === kindFilter);
+
     return (
-        <details className="i-builtins">
-            <summary>Built-in styles ({CSS_PIECES.length}): copy one to make your own</summary>
-            <div className="i-library-list">
-                {CSS_PIECES.map((piece) => (
-                    <div key={piece.id} className="i-style-card">
-                        <div className="i-style-card-main">
-                            <StyleSwatch piece={piece} mode="compact" />
-                            <div className="i-style-card-info">
-                                <div className="i-style-card-title">
-                                    <strong>{piece.label}</strong>
-                                    <span className="i-kind-pill">{kindLabel(piece.kind)}</span>
-                                    {piece.fields?.length ? (
-                                        <span className="i-kind-pill">
-                                            {piece.fields.length}{' '}
-                                            {piece.fields.length === 1 ? 'field' : 'fields'}
-                                        </span>
-                                    ) : null}
+        <details className="i-builtins" open={defaultOpen}>
+            <summary>
+                <span>Built-in styles ({CSS_PIECES.length})</span>
+                <span className="i-builtins-sub">Copy one as a starting point</span>
+            </summary>
+            <div className="i-builtins-body">
+                <div className="i-builtins-filter" role="group" aria-label="Filter built-in styles">
+                    {(['all', 'inline', 'block', 'template'] as const).map((k) => (
+                        <button
+                            key={k}
+                            type="button"
+                            className={kindFilter === k ? 'is-active' : ''}
+                            onClick={() => setKindFilter(k)}
+                        >
+                            {k === 'all' ? 'All' : kindLabel(k)}
+                        </button>
+                    ))}
+                </div>
+                <div className="i-builtins-grid">
+                    {items.map((piece) => (
+                        <div key={piece.id} className="i-style-card is-compact">
+                            <div className="i-style-card-main">
+                                <StyleSwatch piece={piece} mode="compact" />
+                                <div className="i-style-card-info">
+                                    <div className="i-style-card-title">
+                                        <strong>{piece.label}</strong>
+                                        <span className="i-kind-pill">{kindLabel(piece.kind)}</span>
+                                        {piece.fields?.length ? (
+                                            <span className="i-kind-pill">
+                                                {piece.fields.length}{' '}
+                                                {piece.fields.length === 1 ? 'field' : 'fields'}
+                                            </span>
+                                        ) : null}
+                                    </div>
+                                    <p className="i-style-card-desc">{piece.description}</p>
                                 </div>
-                                <p className="i-style-card-desc">{piece.description}</p>
-                                <p className="i-style-card-sub">
-                                    <code>.{piece.className}</code>
-                                </p>
-                            </div>
-                            <div className="i-style-card-actions">
-                                <button
-                                    type="button"
-                                    className="i-btn-sm"
-                                    aria-label={`Copy ${piece.label} and edit it`}
-                                    onClick={() => onDuplicate(piece)}
-                                >
-                                    Copy &amp; edit
-                                </button>
+                                <div className="i-style-card-actions">
+                                    <button
+                                        type="button"
+                                        className="i-btn-sm"
+                                        aria-label={`Copy ${piece.label} and edit it`}
+                                        onClick={() => onDuplicate(piece)}
+                                    >
+                                        Copy &amp; edit
+                                    </button>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                ))}
+                    ))}
+                </div>
             </div>
         </details>
     );
